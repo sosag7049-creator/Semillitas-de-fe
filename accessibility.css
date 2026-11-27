@@ -111,39 +111,3 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Protección de aula, impresión y controles flotantes (Google AdSense)
- * ---------------------------------------------------------------------------
- * Cuando se active la publicidad, los anuncios nunca deben imprimirse en las
- * hojas ni mostrarse al proyectar en Modo clase / Modo TV, ni solaparse con
- * botones flotantes.
- * ------------------------------------------------------------------------ */
-.ad-slot {
-  display: block;
-  clear: both;
-  margin: 1.5rem auto;
-  text-align: center;
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-body.class-mode .adsbygoogle,
-body.class-mode ins.adsbygoogle,
-body.class-mode .google-auto-placed,
-body.class-mode .ad-slot,
-body.tv-mode .adsbygoogle,
-body.tv-mode ins.adsbygoogle,
-body.tv-mode .google-auto-placed,
-body.tv-mode .ad-slot {
-  display: none !important;
-}
-
-@media print {
-  .adsbygoogle,
-  ins.adsbygoogle,
-  .google-auto-placed,
-  .ad-slot {
-    display: none !important;
-  }
-}
-
