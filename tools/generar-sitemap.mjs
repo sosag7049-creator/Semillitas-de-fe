@@ -22,6 +22,7 @@ const PAGINAS_FIJAS = [
   ['/juegos/', '0.8', 'monthly'],
   ['/printables.html', '0.8', 'monthly'],
   ['/maestros/', '0.7', 'monthly'],
+  ['/acerca.html', '0.5', 'yearly'],
   ['/contacto.html', '0.4', 'yearly'],
   ['/privacidad.html', '0.3', 'yearly'],
   ['/terminos.html', '0.3', 'yearly'],

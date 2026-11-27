@@ -1,4 +1,4 @@
-const CACHE='semillitas-v71-clave-ia';
+const CACHE='semillitas-v72-adsense-prep';
 // Refresh the account presentation for installed/mobile visitors.
 // Retratos dibujados del sitio (antes eran cuadros de un único sprite WebP).
 const ACCOUNT_ASSETS=['/account-ui.css?v=4','/images/avatars/semilla.svg','/images/avatars/adan.svg','/images/avatars/noe.svg','/images/avatars/maestro.svg','/images/avatars/david.svg','/images/avatars/leon.svg','/images/avatars/maestra.svg','/images/avatars/biblia.svg','/images/avatars/paloma.svg','/images/avatars/juan.svg','/images/avatars/rut.svg','/images/avatars/jonas.svg'];
@@ -11,7 +11,7 @@ CORE.push('/fonts.css?v=1','/fonts/baloo-2-latin.woff2','/fonts/nunito-latin.wof
 // Cliente de Supabase empaquetado en el sitio: antes venía de esm.sh y no se
 // podía guardar para el modo sin conexión.
 CORE.push('/vendor/supabase-js.min.js?v=2.57.4');
-CORE.push('/privacidad.html','/terminos.html','/contacto.html','/pagina.css?v=1');
+CORE.push('/acerca.html','/privacidad.html','/terminos.html','/contacto.html','/pagina.css?v=1');
 CORE.push('/preschool-data.json','/additional-lessons.js?v=2','/additional-lessons-2.js?v=1','/additional-lessons-3.js?v=1','/additional-lessons-4.js?v=1','/sion-ui.css?v=3','/icons/sion-bible.webp?v=3','/auth.js?v=17','/sion-ai.js?v=4');
 CORE.push('/series/','/series/index.html','/series-page.css?v=1','/series-page.js?v=6','/series-data.js?v=3');
 // Portada corta: accesos rápidos, lecciones destacadas, planes y botón único.
