@@ -12,24 +12,24 @@
 .sion-launch-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#fff7d733;box-shadow:none;color:#70452b}
 .sion-launch-icon svg{width:32px;height:32px}
 .sion-bible-img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #67422628)}
-.jerubi-panel{border:1px solid #c9d9e8;border-radius:25px;background:#fffdf9;box-shadow:0 24px 70px #182e3a40}
-.jerubi-head{position:relative;overflow:hidden;padding:17px 18px;background:linear-gradient(135deg,#6944a8,#397f70 75%);color:#fff}
-.jerubi-head::after{content:"";position:absolute;width:150px;height:150px;right:-35px;top:-85px;border-radius:50%;background:#ffffff18;pointer-events:none}
+.jerubi-panel{border:1px solid #d2e2e4;border-radius:22px;background:#fffdf9;box-shadow:0 24px 64px #12364c38}
+.jerubi-head{position:relative;overflow:hidden;padding:17px 18px;background:linear-gradient(135deg,#0c4a60,#1d6f67 78%);color:#fff}
+.jerubi-head::after{content:"";position:absolute;width:150px;height:150px;right:-35px;top:-85px;border-radius:50%;background:#ffffff14;pointer-events:none}
 .jerubi-title{position:relative;z-index:1}
 .jerubi-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff7c7;color:#70452b;box-shadow:0 4px 12px #1a32452a}
 .jerubi-avatar svg{width:34px;height:34px}
 .jerubi-head strong{letter-spacing:.01em}
-.jerubi-messages{background:linear-gradient(180deg,#fbfaff,#f4faf8)}
-.jerubi-bubble{border-radius:17px;box-shadow:0 3px 10px #29445c0d}
-.jerubi-bubble.user{background:#e5f5ee;border-color:#b8dfcd}
-.jerubi-quick{background:#fff;border-top:1px solid #e9edf1}
-.jerubi-quick button{transition:transform .15s ease,background .15s ease}
-.jerubi-quick button:hover{transform:translateY(-2px);background:#eee8ff}
-.jerubi-quick .sion-ai-toggle{background:linear-gradient(135deg,#fff2bd,#e5f6e9);border-color:#9bc7a7;color:#2f684e}
-.jerubi-quick .sion-ai-toggle[aria-pressed="true"]{background:linear-gradient(135deg,#3d826b,#5c3c9a);border-color:transparent;color:#fff}
-.jerubi-bubble small{display:block;margin-top:5px;color:#6c7780;font-size:.78rem}
-.jerubi-form input{border-color:#c5d8d8;background:#fcfffe}
-.jerubi-form button{background:linear-gradient(135deg,#5a3a96,#3a806d);box-shadow:0 4px 10px #3d4a5b20}
+.jerubi-messages{background:#fffdf8}
+.jerubi-bubble{border-radius:16px;border-color:#dde8ea;box-shadow:0 2px 8px #17364a0a}
+.jerubi-bubble.user{background:#e7f4ee;border-color:#c2e0d2}
+.jerubi-quick{background:#fff;border-top:1px solid #e6efef}
+.jerubi-quick button{background:#eef7f6;border-color:#cde2df;color:#124c5c;transition:transform .15s ease,background .15s ease}
+.jerubi-quick button:hover{transform:translateY(-1px);background:#dff0ee}
+.jerubi-quick .sion-ai-toggle{background:#fff5d1;border-color:#e8cd78;color:#664912}
+.jerubi-quick .sion-ai-toggle[aria-pressed="true"]{background:#086f8b;border-color:#086f8b;color:#fff}
+.jerubi-bubble small{display:block;margin-top:5px;color:#5d7480;font-size:.78rem}
+.jerubi-form input{border-color:#c5d8d8;background:#fffdf9}
+.jerubi-form button{background:#086f8b;box-shadow:0 4px 10px #086f8b28}
 .account-launch{display:inline-flex;align-items:center;gap:.45rem}
 .account-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#f2c75c,#54a486);color:#fff;box-shadow:inset 0 0 0 2px #fff8}
 .account-icon svg{width:17px;height:17px}

@@ -13,20 +13,21 @@
  * contenedor queda como fondo y el texto sigue teniendo contraste. */
 .hero-scene-alt{display:none}
 .hero-shade{z-index:-2;background:linear-gradient(90deg,rgba(8,28,40,.78) 0%,rgba(8,35,46,.46) 38%,rgba(8,35,46,0) 62%),linear-gradient(0deg,rgba(5,24,34,.34),transparent 42%)}
-.hero-cinematic .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.65fr);gap:clamp(36px,7vw,88px)}
-.hero-copy{max-width:760px}
-.hero-cinematic .kicker{border-color:#ffffff5c;background:#ffffff16;color:#fff;backdrop-filter:none}
-.hero-cinematic h1{max-width:760px;font-size:clamp(3.25rem,7vw,6.1rem);letter-spacing:-.035em;text-wrap:balance;text-shadow:0 4px 26px #05192366}
+.hero-cinematic .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.hero-copy{max-width:680px}
+.hero-cinematic .kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff47;background:#0a2a3866;color:#f5fbfd;padding:6px 13px;font-size:.86rem;letter-spacing:.01em;backdrop-filter:none}
+.hero-cinematic .kicker svg{width:16px;height:16px;flex:none;color:#ffd76d}
+.hero-cinematic h1{max-width:720px;font-size:clamp(3rem,6.4vw,5.4rem);letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 26px #05192366}
 .hero-cinematic h1 span{display:block;color:#ffd76d}
-.hero-cinematic .lead{max-width:690px;color:#f4fbfd;font-size:clamp(1.05rem,2vw,1.28rem);text-shadow:0 2px 14px #061923aa}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-cinematic .btn{border-radius:999px;padding:14px 21px;transition:transform .18s ease,box-shadow .18s ease}
+.hero-cinematic .lead{max-width:600px;color:#f4fbfd;font-size:clamp(1.04rem,1.8vw,1.22rem);text-shadow:0 2px 14px #061923aa}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-cinematic .btn{border-radius:999px;padding:14px 22px;transition:transform .18s ease,box-shadow .18s ease}
 .hero-cinematic .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #06192355}
 .hero-primary{background:#ffd45d;color:#17364a}
 .hero-secondary{border:1px solid #ffffff8a;background:#ffffff17;color:#fff;backdrop-filter:blur(12px)}
-.hero-cinematic .summary{grid-template-columns:1fr 1fr;align-self:end}
-.hero-cinematic .stat{border-color:#ffffff3d;background:#0e3446a8;color:#fff;backdrop-filter:none;box-shadow:0 16px 44px #06192333}
-.hero-cinematic .stat b{color:#ffd76d;font-size:clamp(1.5rem,3vw,2.1rem)}
+.hero-facts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:26px 0 0;padding:14px 0 0;list-style:none;border-top:1px solid #ffffff2e;color:#e4f2f7;font-size:.92rem;font-weight:700}
+.hero-facts li{display:inline-flex;align-items:baseline;gap:6px}
+.hero-facts strong{color:#ffd76d;font:800 1rem 'Baloo 2',sans-serif}
 @media(max-width:900px){/* Pantallas pequeñas y verticales: la escena es un paisaje 16:9. Con `cover` se escalaría
    ~2x y se recortarían los laterales (el sol, a la derecha, se perdería), por lo que todo
    se veía enorme. En cambio, se muestra completa, en su tamaño natural, como una franja en
@@ -35,23 +36,18 @@
 .hero-scene{background-size:100% auto;background-position:center top}
 .hero-scene.is-active{animation:none}
 .hero-shade{background:linear-gradient(180deg,rgba(6,28,39,.34),rgba(6,28,39,0) 58vw)}
-.hero-cinematic .hero-grid{grid-template-columns:1fr;gap:26px}
-.hero-cinematic .summary{max-width:620px}}
+.hero-cinematic .hero-grid{grid-template-columns:1fr;gap:22px}}
 @media(max-width:600px){
   .hero-cinematic{padding:calc(56.25vw + 12px) 0 34px}
-  .hero-cinematic .hero-grid{gap:26px}
+  .hero-cinematic .hero-grid{gap:20px}
   .hero-cinematic .kicker{padding:6px 11px;font-size:.82rem}
-  .hero-cinematic h1{margin:12px 0 10px;font-size:clamp(2.45rem,12vw,3.25rem);line-height:.98;letter-spacing:-.03em}
-  .hero-cinematic h1 span{margin-top:.12em}
+  .hero-cinematic h1{margin:12px 0 10px;font-size:clamp(2.35rem,11vw,3.15rem);line-height:1;letter-spacing:-.025em}
+  .hero-cinematic h1 span{margin-top:.1em}
   .hero-cinematic .lead{font-size:1rem;line-height:1.5}
   .hero-actions{display:grid;gap:10px;margin-top:22px}
   .hero-cinematic .btn{width:100%;padding:12px 16px;text-align:center}
-  .hero-cinematic .summary{gap:8px}
-  .hero-cinematic .stat{min-width:0;padding:12px;border-radius:16px}
-  .hero-cinematic .stat b{overflow-wrap:anywhere;font-size:1.28rem;line-height:1.1}
-  .hero-cinematic .stat span{font-size:.76rem;line-height:1.25}
+  .hero-facts{gap:6px 14px;margin-top:20px;font-size:.85rem}
 }
-@media(max-width:370px){.hero-cinematic .summary{grid-template-columns:1fr 1fr}.hero-cinematic .stat b{font-size:1.12rem}}
 /* Keep glass effects light on touch devices while the hero layers move. */
 @media(hover:none) and (pointer:coarse){
   .hero-cinematic .kicker,.hero-cinematic .hero-secondary,.hero-cinematic .stat{backdrop-filter:none;-webkit-backdrop-filter:none}
