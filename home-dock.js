@@ -28,21 +28,21 @@
         <span><b>Hablar con Sion</b><small>Te ayuda a elegir y preparar la clase</small></span>
       </button>
       <button class="dock-item dock-item-cuenta" type="button" data-dock="cuenta" hidden>
-        <span class="dock-icon" aria-hidden="true">👤</span>
+        <span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.1-5.5 7-5.5s6.3 2.1 7 5.5"/></svg></span>
         <span><b class="dock-cuenta-label">Mi cuenta</b><small>Favoritas, progreso y notas</small></span>
       </button>
       <button class="dock-item dock-item-agenda" type="button" data-open-agenda>
-        <span class="dock-icon" aria-hidden="true">📅</span>
+        <span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
         <span><b>Mi agenda</b><small>Cumpleaños, clases y recordatorios</small></span>
       </button>
       <button class="dock-item dock-item-instalar" type="button" data-dock="instalar" hidden>
-        <span class="dock-icon" aria-hidden="true">📲</span>
+        <span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7 11 12 16 17 11"/><line x1="5" y1="20" x2="19" y2="20"/></svg></span>
         <span><b>Instalar la aplicación</b><small>Para abrirla sin internet</small></span>
       </button>
     </div>
     <button class="dock-toggle" id="dockToggle" type="button" aria-expanded="false" aria-controls="dockTray"
             aria-label="Abrir acciones rápidas: Sion, mi cuenta, mi agenda e instalar la aplicación">
-      <span class="dock-mark" aria-hidden="true">🌱</span>
+      <span class="dock-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1d5b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><path d="M12 13C8 13 5 10.5 5 6.5c4 0 7 2.5 7 6.5Z" fill="#2f855a"/><path d="M12 11c0-3.8 2.8-6.5 6.5-6.5 0 3.8-2.7 6.5-6.5 6.5Z" fill="#4aa06e"/></svg></span>
       <span class="dock-label">Mi espacio</span>
       <span class="dock-caret" aria-hidden="true">▾</span>
     </button>`;

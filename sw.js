@@ -1,4 +1,4 @@
-const CACHE='semillitas-v75-diseno-editorial';
+const CACHE='semillitas-v76-rapido';
 // Refresh the account presentation for installed/mobile visitors.
 // Retratos dibujados del sitio (antes eran cuadros de un único sprite WebP).
 const ACCOUNT_ASSETS=['/account-ui.css?v=4','/images/avatars/semilla.svg','/images/avatars/adan.svg','/images/avatars/noe.svg','/images/avatars/maestro.svg','/images/avatars/david.svg','/images/avatars/leon.svg','/images/avatars/maestra.svg','/images/avatars/biblia.svg','/images/avatars/paloma.svg','/images/avatars/juan.svg','/images/avatars/rut.svg','/images/avatars/jonas.svg'];
@@ -15,9 +15,10 @@ CORE.push('/acerca.html','/privacidad.html','/terminos.html','/contacto.html','/
 CORE.push('/preschool-data.json','/additional-lessons.js?v=2','/additional-lessons-2.js?v=1','/additional-lessons-3.js?v=1','/additional-lessons-4.js?v=1','/sion-ui.css?v=4','/icons/sion-bible.webp?v=3','/auth.js?v=17','/sion-ai.js?v=4');
 CORE.push('/series/','/series/index.html','/series-page.css?v=1','/series-page.js?v=6','/series-data.js?v=3');
 // Portada corta: accesos rápidos, lecciones destacadas, planes y botón único.
-CORE.push('/home.css?v=3','/home.js?v=3','/home-destacadas.js?v=3','/home-dock.css?v=1','/home-dock.js?v=3');
+CORE.push('/home.css?v=4','/home.js?v=4','/home-destacadas.js?v=3','/home-dock.css?v=1','/home-dock.js?v=4');
 // Lo que salió de la portada (método, programa, recursos, videos y canales).
 CORE.push('/maestros/','/maestros/index.html','/maestros.css?v=1');
+const INMUTABLE=/^\/(?:fonts|images\/(?:lessons|avatars)|icons|media|vendor)\//;
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...CORE,...ACCOUNT_ASSETS])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',event=>{
@@ -51,5 +52,24 @@ self.addEventListener('fetch',event=>{
     ));
     return;
   }
-  if(CORE.includes(url.pathname+url.search)||/^\/images\/lessons\/[a-z0-9-]+\.(?:webp|svg)$/.test(url.pathname)||/^\/media\/portada-(?:trigo|galilea)\.jpg$/.test(url.pathname)||/^\/vendor\/three[.\w-]*\.js$/.test(url.pathname))event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)))}return response}).catch(()=>caches.match(event.request)));
+  const clave=url.pathname+url.search;
+  // Recursos versionados (?v=), tipografías, portadas SVG/WebP, avatares y vendor (incl. Three.js):
+  // Cache-First para carga instantánea sin esperar respuesta de red.
+  if(url.searchParams.has('v')||INMUTABLE.test(url.pathname)||/^\/vendor\/three[.\w-]*\.js$/.test(url.pathname)){
+    event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
+      if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)))}
+      return response;
+    })));
+    return;
+  }
+  // Resto de recursos CORE sin ?v=: entrega inmediata desde caché y actualización en segundo plano.
+  if(CORE.includes(clave)){
+    event.respondWith(caches.match(event.request).then(cached=>{
+      const red=fetch(event.request).then(response=>{
+        if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)))}
+        return response;
+      }).catch(()=>cached);
+      return cached||red;
+    }));
+  }
 });

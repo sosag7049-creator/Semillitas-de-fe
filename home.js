@@ -80,6 +80,13 @@ function siguienteDe(leccion) {
   return LESSONS[indice + 1] || LESSONS[0];
 }
 
+const ICO = {
+  clock: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  users: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.5-3 2.5-5 6-5s5.5 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.3.4 3.9 1.9 4.5 4.7"/></svg>',
+  book: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg>',
+  route: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></svg>',
+};
+
 function pintarContinuar() {
   const zona = document.getElementById('homeResume');
   if (!zona) return;
@@ -94,7 +101,7 @@ function pintarContinuar() {
     <article class="resume-card">
       <img class="resume-cover" src="${safe(portada(seguir.coverImage).src)}" alt="" width="800" height="533" loading="lazy" decoding="async">
       <div class="resume-body">
-        <span class="resume-label">${estado.completada ? '✓ Terminaste «' + safe(ultima.title) + '»' : '⏱️ Continúa donde quedaste'}</span>
+        <span class="resume-label">${estado.completada ? 'Terminaste «' + safe(ultima.title) + '»' : 'Continúa donde quedaste'}</span>
         <h3>${safe(seguir.title)}</h3>
         <p>${safe(seguir.objective)}.</p>
         ${estado.completada ? '' : `<div class="resume-bar" role="img" aria-label="${estado.hechas} de ${estado.total} partes completadas"><span style="width:${porcentaje}%"></span></div>
@@ -131,15 +138,15 @@ function tarjetaDestacada(ficha, leccion) {
         <h3><a href="/lecciones/${safe(leccion.slug)}/">${safe(leccion.title)}</a></h3>
         <p class="feat-why">${safe(ficha.motivo)}</p>
         <ul class="feat-facts">
-          <li><span aria-hidden="true">⏱️</span> ${safe(leccion.duration)}</li>
-          <li><span aria-hidden="true">👧🏽👦🏻</span> ${safe(leccion.age)}</li>
-          <li><span aria-hidden="true">📖</span> ${safe(leccion.reference)}</li>
+          <li>${ICO.clock} ${safe(leccion.duration)}</li>
+          <li>${ICO.users} ${safe(leccion.age)}</li>
+          <li>${ICO.book} ${safe(leccion.reference)}</li>
         </ul>
-        <p class="feat-materials"><b>🧺 Materiales:</b> ${materiales.map(safe).join(' · ')}</p>
+        <p class="feat-materials"><b>Materiales:</b> ${materiales.map(safe).join(' · ')}</p>
         ${estado.completada ? '<p class="feat-done">✓ Ya impartiste esta clase</p>' : ''}
         <div class="feat-actions">
           <a class="feat-open" href="/lecciones/${safe(leccion.slug)}/">Abrir la clase</a>
-          <a class="feat-print" href="/printables.html?leccion=${safe(leccion.id)}">🖨️ Imprimibles</a>
+          <a class="feat-print" href="/printables.html?leccion=${safe(leccion.id)}">Imprimibles</a>
         </div>
         ${ficha.enlace ? `<a class="feat-more" href="${safe(ficha.enlace.href)}">${safe(ficha.enlace.texto)} →</a>` : ''}
       </div>
@@ -192,7 +199,7 @@ function pintarPlanes() {
     const porcentaje = Math.round((plan.hechas / plan.total) * 100);
     return `
       <article class="plan-card plan-${safe(plan.tone)}">
-        <span class="plan-emoji" aria-hidden="true">${safe(plan.emoji)}</span>
+        <span class="plan-emoji" aria-hidden="true">${ICO.route}</span>
         <h3><a href="/series/#${safe(plan.id)}">${safe(plan.title)}</a></h3>
         <p class="plan-tagline">${safe(plan.tagline)}</p>
         <p class="plan-meta">${plan.total} clases · ${safe(plan.audience)}</p>
@@ -200,7 +207,7 @@ function pintarPlanes() {
         <small class="plan-steps">${plan.hechas} de ${plan.total} impartidas</small>` : ''}
         ${plan.siguiente
           ? `<a class="plan-next" href="/lecciones/${safe(plan.siguiente.slug)}/">${empezado ? 'Sigue' : 'Empieza'} con «${safe(plan.siguiente.title)}» →</a>`
-          : '<p class="plan-next plan-finished">🏆 Plan completo</p>'}
+          : '<p class="plan-next plan-finished">✓ Plan completo</p>'}
       </article>`;
   }).join('');
 }
