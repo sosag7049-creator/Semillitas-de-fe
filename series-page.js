@@ -94,6 +94,11 @@ function proximoDomingo() {
   return faltan === 0 ? `hoy, ${texto}` : `el domingo ${texto}`;
 }
 
+const ICO_BOOK = '<svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg>';
+const ICO_PRINT = '<svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="5" rx="1"/><rect x="4" y="8" width="16" height="9" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>';
+const ICO_ROUTE = '<svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></svg>';
+const ICO_CHECK = '<svg class="ui-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>';
+
 function pintarProxima() {
   const caja = document.getElementById('next');
   const dato = proximaClase();
@@ -101,7 +106,7 @@ function pintarProxima() {
 
   if (!dato) {
     caja.innerHTML = `
-      <div class="next-emoji">🎉</div>
+      <div class="next-emoji">${ICO_CHECK}</div>
       <div>
         <span class="label">¿Qué enseño este domingo?</span>
         <h2>Terminaste todos los planes</h2>
@@ -114,11 +119,11 @@ function pintarProxima() {
   const { serie, lesson } = dato;
   const semana = serie.lessons.indexOf(lesson) + 1;
   caja.innerHTML = `
-    <div class="next-emoji">${safe(lesson.icon || '📖')}</div>
+    <div class="next-emoji">${ICO_ROUTE}</div>
     <div>
       <span class="label">¿Qué enseño ${safe(proximoDomingo())}?</span>
       <h2>${safe(lesson.title)}</h2>
-      <p class="meta">Semana ${semana} de ${serie.total} · <b>${safe(serie.title)}</b> · 📖 ${safe(lesson.reference)}</p>
+      <p class="meta">Semana ${semana} de ${serie.total} · <b>${safe(serie.title)}</b> · ${ICO_BOOK} ${safe(lesson.reference)}</p>
     </div>
     <a class="next-go" href="/lecciones/${safe(lesson.slug)}/">Abrir la clase →</a>`;
 }
@@ -140,16 +145,16 @@ function pintarSeries() {
             <span class="week-no">${hecha ? '✓' : String(i + 1).padStart(2, '0')}</span>
             <span class="week-title">
               <a href="/lecciones/${safe(lesson.slug)}/">${safe(lesson.title)}</a>
-              <span class="week-ref">📖 ${safe(lesson.reference)}</span>
+              <span class="week-ref">${ICO_BOOK} ${safe(lesson.reference)}</span>
             </span>
-            <a class="week-print" href="/printables.html?leccion=${safe(lesson.id)}">🖨️ Imprimir</a>
+            <a class="week-print" href="/printables.html?leccion=${safe(lesson.id)}">${ICO_PRINT} Imprimir</a>
           </li>`;
         })
         .join('');
 
       return `<article class="serie-card tono-${safe(serie.tone)}">
         <div class="serie-top">
-          <span class="serie-emoji" aria-hidden="true">${safe(serie.emoji)}</span>
+          <span class="serie-emoji" aria-hidden="true">${ICO_ROUTE}</span>
           <div>
             <h2>${safe(serie.title)}</h2>
             <p class="serie-tagline">${safe(serie.tagline)}</p>
@@ -158,8 +163,8 @@ function pintarSeries() {
         <div class="serie-body">
           <div class="serie-badges">
             <span class="badge weeks">${serie.total} semanas</span>
-            <span class="badge">👶 ${safe(serie.audience)}</span>
-            ${terminada ? '<span class="badge done">✅ Completada</span>' : ''}
+            <span class="badge">${safe(serie.audience)}</span>
+            ${terminada ? '<span class="badge done">✓ Completada</span>' : ''}
           </div>
           <p>${safe(serie.description)}</p>
           <p class="serie-verse">${safe(serie.keyVerse)}</p>

@@ -111,3 +111,11 @@
   }
 }
 
+/* Íconos SVG de interfaz: alineación uniforme en botones, pestañas y tarjetas. */
+.ui-ico {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex: none;
+}
+
+

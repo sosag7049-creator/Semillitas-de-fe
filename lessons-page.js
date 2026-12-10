@@ -66,24 +66,27 @@ function bloqueEdad(lesson){
   if(age==='3-5'){
     const dibujo=parvulos?.[lesson.number-1]?.[0]||lesson.draw_prompt||'';
     return `<div class="age-note age-small">
-      <b>👶 Cómo participan</b>
+      <b>Cómo participan</b>
       <span>${safe(lesson.simple||'Participan señalando y repitiendo.')}</span>
-      ${dibujo?`<b>✏️ Para dibujar</b><span>${safe(dibujo)}</span>`:''}
+      ${dibujo?`<b>Para dibujar</b><span>${safe(dibujo)}</span>`:''}
     </div>`;
   }
   if(age==='6-10'){
     return `<div class="age-note age-big">
-      <b>🧒 Para profundizar</b>
+      <b>Para profundizar</b>
       <span>${safe(lesson.deep||'Explican la enseñanza con sus palabras.')}</span>
     </div>`;
   }
   return '';
 }
 
+const ICO_BOOK='<svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg>';
+const ICO_PRINT='<svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="5" rx="1"/><rect x="4" y="8" width="16" height="9" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>';
+
 /** En 3-5 el enlace lleva directo a la hoja de dibujo y trazos. */
 function enlaceImprimible(lesson){
   const hoja=age==='3-5'?'&hoja=pequenos':'';
-  const texto=age==='3-5'?'🖨️ Hoja para pequeños':'🖨️ Material imprimible';
+  const texto=age==='3-5'?`${ICO_PRINT} Hoja para pequeños`:`${ICO_PRINT} Material imprimible`;
   return `<a class="print-link" href="/printables.html?leccion=${safe(lesson.id)}${hoja}">${texto}</a>`;
 }
 
@@ -105,7 +108,7 @@ function render(){
     const status=localStatus(lesson);
     const ideal=age==='3-5'&&IDEALES.has(lesson.slug);
     const arte=portada(lesson.coverImage);
-    return `<article class="lesson-card"><img class="lesson-cover" src="${safe(arte.src)}"${arte.srcset?` srcset="${safe(arte.srcset)}" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 31vw"`:''} alt="Ilustración infantil de ${safe(lesson.title)}" width="1200" height="800" loading="lazy" decoding="async"><div class="lesson-body"><div class="lesson-top"><span class="lesson-number">LECCIÓN ${String(Number(lesson.id)+1).padStart(2,'0')}</span><span class="lesson-category">${safe(lesson.category)}</span></div><h2>${safe(lesson.title)}</h2>${ideal?'<span class="ideal-badge">⭐ Ideal para empezar</span>':''}<p>${safe(lesson.objective)}</p>${bloqueEdad(lesson)}<span class="lesson-reference">📖 ${safe(lesson.reference)}</span><span class="lesson-status ${status[1]}">${status[0]}</span><div class="lesson-actions"><a class="open" data-i="${safe(lesson.id)}" href="/lecciones/${safe(lesson.slug)}/">Abrir clase completa</a>${enlaceImprimible(lesson)}</div></div></article>`}).join('')||'<div class="empty"><h2>No encontramos esa lección</h2><p>Prueba con otro personaje, pasaje o tema.</p></div>';
+    return `<article class="lesson-card"><img class="lesson-cover" src="${safe(arte.src)}"${arte.srcset?` srcset="${safe(arte.srcset)}" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 31vw"`:''} alt="Ilustración infantil de ${safe(lesson.title)}" width="1200" height="800" loading="lazy" decoding="async"><div class="lesson-body"><div class="lesson-top"><span class="lesson-number">LECCIÓN ${String(Number(lesson.id)+1).padStart(2,'0')}</span><span class="lesson-category">${safe(lesson.category)}</span></div><h2>${safe(lesson.title)}</h2>${ideal?'<span class="ideal-badge">Ideal para empezar</span>':''}<p>${safe(lesson.objective)}</p>${bloqueEdad(lesson)}<span class="lesson-reference">${ICO_BOOK} ${safe(lesson.reference)}</span><span class="lesson-status ${status[1]}">${status[0]}</span><div class="lesson-actions"><a class="open" data-i="${safe(lesson.id)}" href="/lecciones/${safe(lesson.slug)}/">Abrir clase completa</a>${enlaceImprimible(lesson)}</div></div></article>`}).join('')||'<div class="empty"><h2>No encontramos esa lección</h2><p>Prueba con otro personaje, pasaje o tema.</p></div>';
   document.dispatchEvent(new CustomEvent('semillitas:catalog-rendered'));
 }
 
