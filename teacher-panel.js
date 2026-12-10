@@ -1,4 +1,4 @@
-import { mountAgenda } from './agenda.js?v=2';
+import { mountAgenda } from './agenda.js?v=3';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const statusNames = { '': 'Sin empezar', planned: 'En preparación', completed: 'Impartida' };
 
@@ -13,12 +13,12 @@ export function mountTeacherPanel({ store, lessons, openAccount, errorMessage, c
         <div class="teacher-header-copy"><div class="teacher-identity"><span id="teacherHeaderAvatar" class="avatar-art avatar-art-semilla" aria-hidden="true"></span><div><small>SEMILLITAS DE FE · PANEL DEL MAESTRO</small><h2 id="teacherTitle">Mi panel de maestro</h2><p id="teacherGreeting">Tu preparación, en un solo lugar.</p></div></div></div>
         <button id="teacherClose" class="teacher-icon-button" type="button" aria-label="Cerrar el panel">✕</button>
       </div>
-      <div class="teacher-toolbar"><span>🔒 Apuntes y progreso privados de tu cuenta</span><div><button id="teacherRefresh" type="button">Actualizar</button><button id="teacherProfile" type="button">Editar perfil</button></div></div>
+      <div class="teacher-toolbar"><span>Apuntes y progreso privados de tu cuenta</span><div><button id="teacherRefresh" type="button">Actualizar</button><button id="teacherProfile" type="button">Editar perfil</button></div></div>
       <div class="teacher-scroll">
         <div id="teacherMessage" class="teacher-message" role="status" aria-live="polite" hidden></div>
         <div class="teacher-stats" aria-label="Resumen personal">
           <button data-summary="favorites" type="button"><span aria-hidden="true">♥</span><strong id="teacherFavoriteCount">—</strong><small>Favoritas</small></button>
-          <button data-summary="planned" type="button"><span aria-hidden="true">📖</span><strong id="teacherPlannedCount">—</strong><small>En preparación</small></button>
+          <button data-summary="planned" type="button"><span aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg></span><strong id="teacherPlannedCount">—</strong><small>En preparación</small></button>
           <button data-summary="completed" type="button"><span aria-hidden="true">✓</span><strong id="teacherCompletedCount">—</strong><small>Impartidas</small></button>
           <button data-summary="notes" type="button"><span aria-hidden="true">✎</span><strong id="teacherNoteCount">—</strong><small>Notas privadas</small></button>
         </div>
@@ -104,7 +104,7 @@ export function mountTeacherPanel({ store, lessons, openAccount, errorMessage, c
   }
   function lessonCard(lesson, isFavorite) {
     const completed = state.progress.get(lesson.id)?.status === 'completed';
-    return `<article class="teacher-lesson ${completed ? 'is-completed' : ''}"><span class="teacher-lesson-emoji" aria-hidden="true">${escape(lesson.emoji)}</span><div class="teacher-lesson-copy"><small>${escape(lesson.category)} · Lección ${lesson.index + 1}</small><h3>${escape(lesson.title)}</h3><p>${escape(lesson.reference)}</p><div class="teacher-lesson-actions"><button data-open-lesson="${escape(lesson.id)}" type="button" class="teacher-primary">Abrir lección</button><button data-new-note="${escape(lesson.id)}" type="button">Escribir nota</button>${isFavorite ? `<button class="favorite-auth-btn" data-lesson-id="${escape(lesson.id)}" data-focus-key="favorite-${escape(lesson.id)}" type="button">♥ Guardada</button>` : ''}</div></div>${stateControl(lesson.id)}</article>`;
+    return `<article class="teacher-lesson ${completed ? 'is-completed' : ''}"><span class="teacher-lesson-emoji" aria-hidden="true">${String(lesson.index + 1).padStart(2, '0')}</span><div class="teacher-lesson-copy"><small>${escape(lesson.category)} · Lección ${lesson.index + 1}</small><h3>${escape(lesson.title)}</h3><p>${escape(lesson.reference)}</p><div class="teacher-lesson-actions"><button data-open-lesson="${escape(lesson.id)}" type="button" class="teacher-primary">Abrir lección</button><button data-new-note="${escape(lesson.id)}" type="button">Escribir nota</button>${isFavorite ? `<button class="favorite-auth-btn" data-lesson-id="${escape(lesson.id)}" data-focus-key="favorite-${escape(lesson.id)}" type="button">♥ Guardada</button>` : ''}</div></div>${stateControl(lesson.id)}</article>`;
   }
   function replaceList(element, html) {
     const focus = element.contains(document.activeElement) ? document.activeElement?.dataset.focusKey : null;

@@ -574,7 +574,7 @@ export function iniciarPastor(escenario, opciones = {}) {
   }
 
   function actualizarContadores() {
-    if (contador) contador.textContent = `🐑 ${encontradas} / ${TOTAL_OVEJAS}`;
+    if (contador) contador.textContent = `${encontradas} / ${TOTAL_OVEJAS} ovejas`;
     if (marcador) marcador.textContent = `${encontradas} / ${TOTAL_OVEJAS} ovejas`;
     if (typeof opciones.alCambiarOvejas === 'function') opciones.alCambiarOvejas(encontradas);
   }
@@ -1233,7 +1233,7 @@ export function iniciarPastor(escenario, opciones = {}) {
     botonSonido.addEventListener('click', () => {
       sonido = !sonido;
       botonSonido.setAttribute('aria-pressed', String(sonido));
-      botonSonido.textContent = sonido ? '🔊 Sonido' : '🔇 Sin sonido';
+      botonSonido.textContent = sonido ? 'Sonido' : 'Sin sonido';
       if (sonido) { garantizarAudio(); nota(660, (contextoAudio?.currentTime || 0) + 0.02, 0.18, 0.05); }
     });
   }

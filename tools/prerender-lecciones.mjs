@@ -76,7 +76,7 @@ function renderLeccionHtml(lesson, indice) {
     .join('');
 
   const ideasHtml = (lesson.takeaways || [])
-    .map((item) => `<li>${esc(item)}</li>`)
+    .map((item) => `<li>${esc(String(item).replace(/^[\p{Emoji}\uFE0F\u200D]+\s*/u, ''))}</li>`)
     .join('');
 
   const preguntasHtml = (lesson.questions || [])
@@ -101,7 +101,7 @@ function renderLeccionHtml(lesson, indice) {
 
   return [
     MARCA_INICIO,
-    `<header class="lesson-header"><nav class="wrap lesson-nav"><a class="brand" href="/">🌱 Semillitas de Fe</a><div class="nav-links"><a href="/lecciones/">Lecciones</a><a href="/series/">Planes</a><a href="/juegos/">Juegos</a><a href="/maestros/">Guía del maestro</a></div></nav></header>`,
+    `<header class="lesson-header"><nav class="wrap lesson-nav"><a class="brand" href="/">Semillitas de Fe</a><div class="nav-links"><a href="/lecciones/">Lecciones</a><a href="/series/">Planes</a><a href="/juegos/">Juegos</a><a href="/maestros/">Guía del maestro</a></div></nav></header>`,
     `<main class="wrap lesson-static">`,
     `<section class="lesson-hero">`,
     `<p class="lesson-meta">${esc(lesson.category)} · ${esc(lesson.reference)} · ${esc(lesson.age || '3 a 10 años')} · ${esc(lesson.duration || '60 minutos')} · ${esc(lesson.bibleVersion || 'Reina-Valera 1960')}</p>`,

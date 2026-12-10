@@ -167,7 +167,7 @@
       dialogo.className = 'install-dialog';
       dialogo.innerHTML = `
         <div class="install-card">
-          <div class="app-mark" aria-hidden="true">🌱</div>
+          <div class="app-mark" aria-hidden="true"><img src="/icons/favicon.svg" alt="" width="44" height="44" style="display:block;border-radius:12px"></div>
           <h2>Instalar Semillitas</h2>
           <p>Queda como una aplicación más en tu teléfono y las clases que ya abriste funcionan sin internet.</p>
           <div class="install-steps">

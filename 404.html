@@ -35,7 +35,7 @@
 
 <section class="page-hero nf-hero">
   <div class="wrap">
-    <span class="nf-seed" aria-hidden="true">🌱</span>
+    <span class="nf-seed" aria-hidden="true"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#1d5b3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><path d="M12 13C8 13 5 10.5 5 6.5c4 0 7 2.5 7 6.5Z" fill="#2f855a"/><path d="M12 11c0-3.8 2.8-6.5 6.5-6.5 0 3.8-2.7 6.5-6.5 6.5Z" fill="#4aa06e"/></svg></span>
     <span class="nf-code">404</span>
     <h1>Esta semillita no germinó</h1>
     <p>La página que buscabas no existe o cambió de dirección. No te preocupes: todo el material sigue aquí.</p>
@@ -58,10 +58,10 @@
   <div class="card sun">
     <h2>O ve directo a una sección</h2>
     <div class="nf-links">
-      <a class="primary" href="/lecciones/">📖 Todas las clases</a>
-      <a href="/juegos/">🎲 Juegos</a>
-      <a href="/printables.html">🖨️ Imprimibles</a>
-      <a href="/contacto.html">💬 Contacto</a>
+      <a class="primary" href="/lecciones/"><svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg> Todas las clases</a>
+      <a href="/juegos/"><svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/></svg> Juegos</a>
+      <a href="/printables.html"><svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="5" rx="1"/><rect x="4" y="8" width="16" height="9" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg> Imprimibles</a>
+      <a href="/contacto.html"><svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/></svg> Contacto</a>
     </div>
   </div>
 
@@ -74,7 +74,7 @@
 
 <footer class="page-footer"><div class="wrap">
   <div><strong>Semillitas de Fe</strong><br><small>Material educativo basado en la Reina-Valera 1960.</small><br><small class="credit">Creado por Gerardo Sosa</small></div>
-  <div class="footer-links"><a href="/">Inicio</a><a href="/lecciones/">Clases</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><a href="/contacto.html">Contacto</a></div>
+  <div class="footer-links"><a href="/">Inicio</a><a href="/lecciones/">Clases</a><a href="/acerca.html">Acerca de</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><a href="/contacto.html">Contacto</a></div>
 </div></footer>
 
 <script type="module">
@@ -97,10 +97,12 @@ function puntuar(leccion, consulta) {
   return consulta.split(/\s+/).filter(p => p.length > 2).reduce((suma, palabra) => suma + (campos.includes(normalizar(palabra)) ? 1 : 0), 0);
 }
 
+const BOOK_ICO = '<svg class="ui-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#086f8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg>';
+
 function pintar(lista, mensaje) {
   hint.textContent = mensaje;
   results.innerHTML = lista.map(leccion => `<li><a href="/lecciones/${escapar(leccion.slug)}/">
-      <span class="nf-ico" aria-hidden="true">${escapar(leccion.icon || '📖')}</span>
+      <span class="nf-ico" aria-hidden="true">${BOOK_ICO}</span>
       <span><strong>${escapar(leccion.title)}</strong><small>${escapar(leccion.reference)}</small></span>
     </a></li>`).join('');
 }

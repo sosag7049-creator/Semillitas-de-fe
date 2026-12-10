@@ -82,7 +82,7 @@ if (form && messages && input && quick) {
   quick.append(boton);
 
   const pintarBoton = () => {
-    boton.textContent = habilitada ? "✨ Sion inteligente activo" : "✨ Sion inteligente";
+    boton.textContent = habilitada ? "Sion inteligente activo" : "Sion inteligente";
     boton.setAttribute("aria-pressed", String(habilitada));
     boton.title = habilitada
       ? "Respuestas abiertas con IA. Toca para volver a la biblioteca rápida."
@@ -312,7 +312,7 @@ if (form && messages && input && quick) {
     }
     if (habilitada) {
       burbuja(
-        "✨ <strong>Sion inteligente</strong> listo. Ahora puedo explicarte la historia, adaptarla por edades, armar dinámicas y conversar contigo." +
+        "<strong>Sion inteligente</strong> listo. Ahora puedo explicarte la historia, adaptarla por edades, armar dinámicas y conversar contigo." +
           muestras() +
           `<small>${esc(AVISO_NOTE)}</small>`
       );

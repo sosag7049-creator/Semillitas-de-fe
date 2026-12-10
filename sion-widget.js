@@ -38,9 +38,9 @@ if (!document.querySelector('.jerubi-launch')) {
     : [['lesson','Dame una lección'],['dinamica','Dinámica'],['distraen','Se distraen']];
 
   document.body.insertAdjacentHTML('beforeend', `
-<button class="jerubi-launch" id="jerubiLaunch" aria-controls="jerubiPanel" aria-expanded="false" aria-label="Abrir asistente bíblico Sion">📖</button>
+<button class="jerubi-launch" id="jerubiLaunch" aria-controls="jerubiPanel" aria-expanded="false" aria-label="Abrir asistente bíblico Sion"></button>
 <aside class="jerubi-panel" id="jerubiPanel" aria-hidden="true" aria-label="Asistente bíblico Sion">
-<div class="jerubi-head"><div class="jerubi-title"><span class="jerubi-avatar" aria-hidden="true">📖</span><div><strong>Sion</strong><small>Compañero bíblico · Reina-Valera</small></div></div><button class="jerubi-close" id="jerubiClose" aria-label="Cerrar Sion">✕</button></div>
+<div class="jerubi-head"><div class="jerubi-title"><span class="jerubi-avatar" aria-hidden="true"></span><div><strong>Sion</strong><small>Compañero bíblico · Reina-Valera</small></div></div><button class="jerubi-close" id="jerubiClose" aria-label="Cerrar Sion">✕</button></div>
 <div class="jerubi-messages" id="jerubiMessages" aria-live="polite"><div class="jerubi-bubble">${saludo}</div></div>
 <div class="jerubi-quick">${acciones.map(([a, t]) => `<button data-j-action="${a}">${t}</button>`).join('')}</div>
 <form class="jerubi-form" id="jerubiForm"><input id="jerubiInput" aria-label="Habla con Sion" placeholder="Pregúntame sobre esta clase…" autocomplete="off"><button>Enviar</button></form>
@@ -142,5 +142,5 @@ if (!document.querySelector('.jerubi-launch')) {
   });
 
   // Activa el interruptor "Sion inteligente" (IA segura vía Supabase).
-  import('/sion-ai.js?v=4').catch(() => {});
+  import('/sion-ai.js?v=5').catch(() => {});
 }

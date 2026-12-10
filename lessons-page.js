@@ -56,9 +56,9 @@ function localStatus(lesson){
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(`semillitas-class-${lesson.id}`)||'{}')}catch{}
   const parts=Object.values(saved.parts||{}).filter(Boolean).length;
-  if(saved.completed)return ['✅ Completada','complete'];
-  if(parts)return ['📖 En progreso','progress'];
-  return ['🌱 No comenzada',''];
+  if(saved.completed)return ['✓ Completada','complete'];
+  if(parts)return ['En progreso','progress'];
+  return ['No comenzada',''];
 }
 
 /** Bloque con la adaptación a la edad elegida. Vacío en el modo «todas». */
@@ -160,4 +160,4 @@ ages?.querySelectorAll('[data-age]').forEach(item=>{
 
 if(age==='3-5')await cargarParvulos();
 render();
-await import('/auth.js?v=17');
+await import('/auth.js?v=18');

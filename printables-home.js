@@ -28,7 +28,7 @@ function decorateCards() {
     link.href = `/printables.html?leccion=${item.id}`;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = '🖨️ Material imprimible';
+    link.textContent = 'Material imprimible';
     card.append(link);
   });
 }
@@ -46,6 +46,6 @@ document.addEventListener('semillitas:lesson-open', event => {
   body.querySelector('.lesson-print-tools')?.remove();
   const tools = document.createElement('div');
   tools.className = 'lesson-print-tools';
-  tools.innerHTML = `<a href="/printables.html?leccion=${item.id}" target="_blank" rel="noopener">🖨️ Ver material imprimible</a><a href="/printables.html?leccion=${item.id}&imprimir=1" target="_blank" rel="noopener">📄 Guardar cuadernillo en PDF</a>`;
+  tools.innerHTML = `<a href="/printables.html?leccion=${item.id}" target="_blank" rel="noopener">Ver material imprimible</a><a href="/printables.html?leccion=${item.id}&imprimir=1" target="_blank" rel="noopener">Guardar cuadernillo en PDF</a>`;
   body.append(tools);
 });

@@ -2,7 +2,7 @@
 // CDN externa: menos peticiones, funciona sin conexión y sin depender de esm.sh.
 import { createClient } from "/vendor/supabase-js.min.js?v=2.57.4";
 import { createTeacherStore, request } from "./teacher-store.js";
-import { mountTeacherPanel } from "./teacher-panel.js?v=2";
+import { mountTeacherPanel } from "./teacher-panel.js?v=3";
 
 // Capture the callback before Supabase consumes the URL. Never log tokens.
 const callbackParams = new URLSearchParams(location.hash.slice(1));
@@ -40,14 +40,14 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="account-tabs"><button class="active" data-tab="login">Iniciar sesión</button><button data-tab="signup">Crear cuenta</button></div>
     <form id="loginForm" class="account-form">
       <label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label>
-      <label>Contraseña<span class="password-field"><input name="password" type="password" autocomplete="current-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button></span></label>
+      <label>Contraseña<span class="password-field"><input name="password" type="password" autocomplete="current-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="ui-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <button class="account-primary" type="submit">Entrar</button>
       <button class="account-link" type="button" id="resetPassword">Olvidé mi contraseña</button>
     </form>
     <form id="signupForm" class="account-form" hidden>
       <label>Nombre del maestro o maestra<input name="display_name" autocomplete="name" maxlength="80" required></label>
       <label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label>
-      <label>Contraseña (mínimo 8 caracteres)<span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button></span></label>
+      <label>Contraseña (mínimo 8 caracteres)<span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg class="ui-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <label class="adult-check"><input name="adult" type="checkbox" required> Confirmo que soy maestro/a o adulto responsable.</label>
       <p class="account-note">Las cuentas son solamente para adultos. En la agenda utiliza solo el nombre de pila y día/mes de los cumpleaños; evita información sensible.</p>
       <button class="account-primary" type="submit">Crear cuenta gratuita</button>
@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML("beforeend", `
   <section id="memberView" hidden>
     <div class="account-welcome"><span class="account-avatar" id="profileAvatar">${avatarMarkup('semilla')}</span><div><strong id="profileName">Maestro/a</strong><small id="profileEmail"></small></div></div>
     <button class="account-panel-link" id="openTeacherPanel" type="button"><span class="mini-bible">${bibleIcon}</span> Abrir mi panel de maestro</button>
-    <button class="account-panel-link" id="openTeacherAgenda" type="button">📅 Agenda del maestro</button>
+    <button class="account-panel-link" id="openTeacherAgenda" type="button"><svg class="ui-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Agenda del maestro</button>
     <form id="profileForm" class="account-form">
       <label>Nombre para mostrar<input name="display_name" maxlength="80"></label>
       <label>Iglesia (opcional)<input name="church_name" maxlength="120"></label>
@@ -80,7 +80,7 @@ const closeSion = () => {
 };
 sionClose?.addEventListener("pointerdown", event => { event.preventDefault(); closeSion(); });
 sionClose?.addEventListener("click", closeSion);
-void import("./sion-ai.js?v=4").catch(() => {});
+void import("./sion-ai.js?v=5").catch(() => {});
 
 const dialog = document.getElementById("accountDialog");
 const statusBox = document.getElementById("accountStatus");
@@ -137,11 +137,13 @@ if (!document.querySelector('.links a[href="/juegos/"]')) {
   document.querySelector('.links')?.insertBefore(gamesLink, panelLink);
 }
 
+const EYE_OPEN = '<svg class="ui-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg class="ui-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2.5 2.5 0 0 0 3.5 3.5"/><path d="M9.5 5.3A10.7 10.7 0 0 1 12 5c6.2 0 10 7 10 7a17 17 0 0 1-3.4 4.3"/><path d="M6.2 6.8A16.8 16.8 0 0 0 2 12s3.8 7 10 7c1.4 0 2.7-.3 3.9-.8"/></svg>';
 document.querySelectorAll(".password-toggle").forEach(button => button.addEventListener("click", () => {
   const input = button.parentElement.querySelector("input");
   const showing = input.type === "text";
   input.type = showing ? "password" : "text";
-  button.textContent = showing ? "👁️" : "🙈";
+  button.innerHTML = showing ? EYE_OPEN : EYE_OFF;
   button.setAttribute("aria-label", showing ? "Mostrar contraseña" : "Ocultar contraseña");
   button.title = showing ? "Mostrar contraseña" : "Ocultar contraseña";
 }));
@@ -190,8 +192,8 @@ document.getElementById("signupForm").addEventListener("submit", async event => 
     });
     if (error) throw error;
     element.reset();
-    if (data.session) showStatus("✅ ¡Cuenta creada correctamente! Ya puedes abrir tu panel.");
-    else showStatus("✅ Revisa tu correo (también Spam) para confirmar el registro. Si ya tenías una cuenta, puedes iniciar sesión o recuperar tu contraseña.");
+    if (data.session) showStatus("✓ ¡Cuenta creada correctamente! Ya puedes abrir tu panel.");
+    else showStatus("✓ Revisa tu correo (también Spam) para confirmar el registro. Si ya tenías una cuenta, puedes iniciar sesión o recuperar tu contraseña.");
   } catch (error) { showStatus("No pudimos crear la cuenta: " + humanError(error), true); }
   finally { submit.disabled = false; }
 });
@@ -340,7 +342,7 @@ try {
   if (returnedFromAuth) {
     openAccount();
     if (callbackError) showStatus("No se pudo completar el acceso: " + humanError({ message: callbackError }), true);
-    else if (data.session) showStatus("✅ Tu sesión está activa. Ya puedes abrir tu panel.");
+    else if (data.session) showStatus("✓ Tu sesión está activa. Ya puedes abrir tu panel.");
     else showStatus("No se pudo confirmar tu sesión. Intenta iniciar sesión de nuevo.", true);
     const clean = new URL(location.href);
     ["code", "error", "error_code", "error_description"].forEach(key => clean.searchParams.delete(key));

@@ -17,7 +17,7 @@ const index=LESSONS.indexOf(lesson),prev=LESSONS[index-1],next=LESSONS[index+1];
 const artePortada=lesson.coverImage?portada(lesson.coverImage):null;
 const heroArt=lesson.coverImage
  ? `<div class="hero-art illustrated"><img src="${esc(artePortada.src)}"${artePortada.srcset?` srcset="${esc(artePortada.srcset)}" sizes="(max-width:800px) 94vw, 470px"`:''} alt="Ilustración infantil de ${esc(lesson.title)}" width="1200" height="800" fetchpriority="high" decoding="async"></div>`
- : `<div class="hero-art emoji-art" role="img" aria-label="Ilustración de ${esc(lesson.title)}">${lesson.icon}</div>`;
+ : `<div class="hero-art emoji-art" role="img" aria-label="Ilustración de ${esc(lesson.title)}"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg></div>`;
 document.title=`${lesson.title} · Clase bíblica | Semillitas de Fe`;
 // Cada /lecciones/<slug>/index.html ya trae su propia descripción, más rica y
 // distinta para cada clase. Solo se rellena aquí si viniera vacía, para no
@@ -135,7 +135,7 @@ activityButtons.forEach((button,index)=>{
 renderActivityProgress();
 let qi=0,score=0,answered=false;const quizRoot=document.getElementById('quizRoot');
 function renderQuiz(){if(qi>=lesson.quiz.length){quizRoot.innerHTML=`<div class="quiz-result"><strong>${score} de ${lesson.quiz.length}</strong><p>${score===lesson.quiz.length?'¡Excelente! Recordaste toda la historia.':'¡Muy bien! Repasen juntos las respuestas.'}</p></div>`;mark('quiz');return}const q=lesson.quiz[qi];quizRoot.innerHTML=`<div class="quiz-card"><div class="quiz-meta">Pregunta ${qi+1} de ${lesson.quiz.length}</div><h3>${esc(q.question)}</h3><div class="quiz-options">${q.options.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" aria-live="polite"></p><button class="secondary" id="nextQuestion" hidden>Siguiente pregunta →</button></div>`;answered=false;quizRoot.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.answer)));}
-function answer(choice){if(answered)return;answered=true;const q=lesson.quiz[qi],buttons=[...quizRoot.querySelectorAll('[data-answer]')];buttons[q.answer].classList.add('correct');if(choice===q.answer){score++;quizRoot.querySelector('.quiz-feedback').textContent='✅ ¡Correcto!'}else{buttons[choice].classList.add('wrong');quizRoot.querySelector('.quiz-feedback').textContent='💛 Buen intento. Mira la respuesta correcta.'}const nextButton=document.getElementById('nextQuestion');nextButton.hidden=false;nextButton.onclick=()=>{qi++;renderQuiz()}}
+function answer(choice){if(answered)return;answered=true;const q=lesson.quiz[qi],buttons=[...quizRoot.querySelectorAll('[data-answer]')];buttons[q.answer].classList.add('correct');if(choice===q.answer){score++;quizRoot.querySelector('.quiz-feedback').textContent='✓ ¡Correcto!'}else{buttons[choice].classList.add('wrong');quizRoot.querySelector('.quiz-feedback').textContent='Buen intento. Mira la respuesta correcta.'}const nextButton=document.getElementById('nextQuestion');nextButton.hidden=false;nextButton.onclick=()=>{qi++;renderQuiz()}}
 renderQuiz();
 document.getElementById('printPage').onclick=()=>window.print();document.getElementById('printVerse').onclick=()=>window.print();
 async function copyText(text){
@@ -150,7 +150,7 @@ document.getElementById('copyVerse').onclick=async e=>{
   const text=`${lesson.memory.text}${/[.!?]$/.test(lesson.memory.text)?'':'.'} — ${lesson.memory.reference} · RVR1960${lesson.memory.excerpt?' (fragmento)':''}`;
   e.currentTarget.textContent=await copyText(text)?'✓ Copiado':'No se pudo copiar';
 };
-document.getElementById('memoryMode').onclick=e=>{const card=e.currentTarget.closest('.memory-card'),quote=card.querySelector('blockquote');quote.dataset.full ||= quote.textContent;quote.textContent=quote.textContent.includes('_____')?quote.dataset.full:quote.dataset.full.split(' ').map((w,i)=>i%3===2?'_____':w).join(' ');e.currentTarget.textContent=quote.textContent.includes('_____')?'👀 Mostrar':'🧠 Memorizar'};
+document.getElementById('memoryMode').onclick=e=>{const card=e.currentTarget.closest('.memory-card'),quote=card.querySelector('blockquote');quote.dataset.full ||= quote.textContent;quote.textContent=quote.textContent.includes('_____')?quote.dataset.full:quote.dataset.full.split(' ').map((w,i)=>i%3===2?'_____':w).join(' ');e.currentTarget.innerHTML=quote.textContent.includes('_____')?'Mostrar':`${ICO.check} Memorizar`};
 
 let supabase=null,user=null;const syncNote=document.getElementById('syncNote');syncNote.textContent='El avance se guarda en este dispositivo. Inicia sesión desde la página principal para sincronizar la clase completada.';
 /* La cuenta es opcional: la clase funciona sin ella. Por eso el cliente de

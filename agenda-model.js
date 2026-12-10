@@ -1,4 +1,4 @@
-export const EVENT_TYPES = { birthday:'🎂 Cumpleaños', church:'⛪ Actividad de iglesia', class:'📖 Clase bíblica', celebration:'🎉 Celebración', trip:'🚌 Excursión o visita', reminder:'🔔 Recordatorio', note:'📝 Nota importante' };
+export const EVENT_TYPES = { birthday:'Cumpleaños', church:'Actividad de iglesia', class:'Clase bíblica', celebration:'Celebración', trip:'Excursión o visita', reminder:'Recordatorio', note:'Nota importante' };
 export const dateKey = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 export function parseDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;

@@ -9,10 +9,10 @@ export function mountAgenda({client,teacherStore,container,openAgenda}) {
   document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/agenda.css?v=1">');
   container.innerHTML=`
   <div class="agenda-heading"><div><h3>Agenda del maestro</h3><p>Celebra, prepara y recuerda cada encuentro.</p></div><button type="button" id="agendaNew" class="teacher-primary">+ Nuevo evento</button></div>
-  <p class="agenda-private">🔒 Solo tu cuenta puede ver esta agenda. Las horas corresponden al reloj de tu dispositivo.</p>
+  <p class="agenda-private">Solo tu cuenta puede ver esta agenda. Las horas corresponden al reloj de tu dispositivo.</p>
   <div id="agendaStatus" role="status" aria-live="polite"></div>
   <div id="agendaNotices" class="agenda-notices" aria-label="Recordatorios de tu agenda"></div>
-  <div class="agenda-summary"><section><h4>🎂 Próximos cumpleaños</h4><div id="agendaBirthdays"></div></section><section><h4>📅 Eventos de esta semana</h4><div id="agendaWeek"></div></section></div>
+  <div class="agenda-summary"><section><h4>Próximos cumpleaños</h4><div id="agendaBirthdays"></div></section><section><h4>Eventos de esta semana</h4><div id="agendaWeek"></div></section></div>
   <div class="agenda-layout"><div class="agenda-calendar"><div class="agenda-month-nav"><button id="agendaPrev" type="button" aria-label="Mes anterior">‹</button><h4 id="agendaMonth" aria-live="polite"></h4><button id="agendaNext" type="button" aria-label="Mes siguiente">›</button><button id="agendaToday" type="button">Hoy</button></div><p class="agenda-calendar-hint">Elige un día para ver sus eventos.</p><div class="agenda-weekdays" aria-hidden="true">${['L','M','X','J','V','S','D'].map(d=>`<span>${d}</span>`).join('')}</div><div id="agendaDays" class="agenda-days" role="group" aria-label="Días del mes"></div><h4 id="agendaSelected"></h4><div id="agendaDayEvents"></div></div>
   <form id="agendaForm" class="agenda-form"><fieldset id="agendaFields"><legend id="agendaFormTitle">Nuevo evento</legend>
   <label>Tipo<select name="event_type" id="agendaType">${Object.entries(EVENT_TYPES).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
@@ -69,10 +69,10 @@ export function mountAgenda({client,teacherStore,container,openAgenda}) {
     $('agendaBirthdays').innerHTML=birthdays.map(brief).join('')||'<p>Aún no hay cumpleaños próximos.</p>';
     $('agendaWeek').innerHTML=week.map(brief).join('')||'<p>No tienes eventos pendientes esta semana.</p>';
     const due=remindersDue(state.rows);
-    $('agendaNotices').innerHTML=due.map(e=>`<p>🔔 ${esc(e.event_type==='birthday'?'El cumpleaños de '+e.title:e.title)} ${e.days===0?'es hoy':e.days===1?'es mañana':`es en ${e.days} días`}${e.event_time?' a las '+esc(e.event_time.slice(0,5)):''}.</p>`).join('');
+    $('agendaNotices').innerHTML=due.map(e=>`<p>Aviso: ${esc(e.event_type==='birthday'?'El cumpleaños de '+e.title:e.title)} ${e.days===0?'es hoy':e.days===1?'es mañana':`es en ${e.days} días`}${e.event_time?' a las '+esc(e.event_time.slice(0,5)):''}.</p>`).join('');
     const unread=due.filter(e=>!seen.has(`${state.user?.id}:${e.id}:${e.dateKey}:${e.updated_at}`));
     const reminderKey=unread.map(e=>e.id+e.dateKey+e.updated_at).join('|');
-    if(reminderKey!==renderedReminders){renderedReminders=reminderKey;banner.hidden=!unread.length || !state.user;banner.querySelector('#agendaBannerText').textContent=`🔔 Tienes ${unread.length} ${unread.length===1?'recordatorio':'recordatorios'} en tu agenda.`;}
+    if(reminderKey!==renderedReminders){renderedReminders=reminderKey;banner.hidden=!unread.length || !state.user;banner.querySelector('#agendaBannerText').textContent=`Tienes ${unread.length} ${unread.length===1?'recordatorio':'recordatorios'} en tu agenda.`;}
     if(!state.user)banner.hidden=true;
     $('agendaMonth').textContent=new Intl.DateTimeFormat('es',{month:'long',year:'numeric'}).format(month);
     const y=month.getFullYear(),m=month.getMonth(),monthRows=inMonth(state.rows,y,m),offset=(month.getDay()+6)%7,total=new Date(y,m+1,0).getDate();
