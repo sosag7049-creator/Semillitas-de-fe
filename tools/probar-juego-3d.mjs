@@ -168,7 +168,7 @@ try {
   prueba('la página tiene la pestaña y el panel del juego',
     html.includes('data-game="pastor"') && html.includes('id="game-pastor"'));
   prueba('el juego se carga bajo demanda (nada de <script> suelto)',
-    !/<script[^>]+src="\/juegos-3d\.js/.test(html) && leer('juegos.js').includes("import('/juegos-3d.js?v=1')"));
+    !/<script[^>]+src="\/juegos-3d\.js/.test(html) && /import\(['"]\/juegos-3d\.js\?v=\d+['"]\)/.test(leer('juegos.js')));
   prueba('la página explica los controles y la clase relacionada',
     html.includes('pastorJoystick') && html.includes('/lecciones/oveja-perdida/'));
   prueba('respeta prefers-reduced-motion', leer('juegos-3d.css').includes('prefers-reduced-motion'));
