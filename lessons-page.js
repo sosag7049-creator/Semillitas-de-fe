@@ -175,4 +175,4 @@ marcar(edades,edades.find(item=>item.dataset.age===age));
 
 if(age==='3-5')await cargarParvulos();
 render();
-await import('/auth.js?v=19');
+await import('/auth.js?v=20');

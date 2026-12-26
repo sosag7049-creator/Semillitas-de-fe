@@ -54,7 +54,7 @@ for (const archivo of paginas) {
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]));
   exigir(Boolean(skip), `${nombre}: falta el enlace para saltar al contenido.`);
   if (skip) exigir(ids.has(skip[1]), `${nombre}: el destino del enlace de salto no existe.`);
-  exigir(html.includes('/accessibility.css?v=2'), `${nombre}: falta la hoja de accesibilidad compartida.`);
+  exigir(html.includes('/accessibility.css?v=3'), `${nombre}: falta la hoja de accesibilidad compartida.`);
   exigir(html.includes('/pwa-register.js?v=1'), `${nombre}: falta el registro universal de la PWA.`);
 }
 
@@ -90,7 +90,7 @@ const paginaSeries = await readFile(join(ROOT, 'series/index.html'), 'utf8');
 const moduloSeries = serviceWorker.match(/["']\/series-page\.js\?v=(\d+)["']/);
 exigir(Boolean(moduloSeries) && paginaSeries.includes(`series-page.js?v=${moduloSeries?.[1]}`),
   'series/index.html: falta cargar la versión vigente del módulo de planes.');
-exigir(paginaSeries.includes('id="seriesGrid"') && paginaSeries.includes('id="seriesIntro"') && paginaSeries.includes('id="next"'),
+exigir(paginaSeries.includes('id="seriesGrid"') && paginaSeries.includes('id="next"'),
   'series/index.html: falta un contenedor que usa la página de planes.');
 exigir(/<meta name="twitter:title"[^>]*>/.test(paginaSeries),
   'series/index.html: la etiqueta de título para compartir está mal formada.');

@@ -1,34 +1,8 @@
 /* ---------------------------------------------------------------------------
- * lessons-page.css — /lecciones/, con el mismo papel recortado de la portada
- *
- * Todo cuelga de `.catalogo` para ganarles a las hojas de la cuenta, que se
- * cargan después, y para no tocar sus ventanas.
+ * lessons-page.css — /lecciones/. Lo común viene de papel.css; todo lo demás
+ * cuelga de `.catalogo` para no tocar las ventanas de la cuenta.
  * ------------------------------------------------------------------------ */
-:root { --ink: #17364a; --blue: #086f8b; --deep: #12364c; --mint: #dff5e6; --sky: #dff5ff; --sun: #ffd45d; --orange: #ff8659; --paper: #fffdf7; --white: #fff; --line: #dce8ea; --shadow: 0 12px 34px rgba(21,60,78,.12);
-  --papel: #fffaf0; --sol: #ffd045; --cielo: #8fd3e8; --ancho: 1160px; --lado: max(4vw, 16px, calc((100vw - var(--ancho)) / 2)); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--papel); color: var(--ink); font: 16px/1.5 Nunito, system-ui, sans-serif; }
-button, input, a { font: inherit; }
-a { color: inherit; }
-h1, h2, h3 { margin: 0; font-family: 'Baloo 2', sans-serif; line-height: 1.08; }
-
-/* Barra superior */
-.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; min-height: 70px; padding: 8px var(--lado); background: var(--papel); }
-.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.barra .brand { gap: 10px; font: 900 1.6rem/1 'Londrina Solid', 'Baloo 2', sans-serif; }
-.barra .logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--sun); }
-.barra .enlaces { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.barra .enlaces a { font-weight: 900; font-size: .95rem; }
-.barra .enlaces a:hover, .barra .enlaces a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-
-.catalogo h1, .catalogo h2 { font-family: 'Londrina Solid', 'Baloo 2', sans-serif; font-weight: 900; letter-spacing: 0; text-wrap: balance; }
-
-/* Banda de entrada */
-.catalogo { outline: 0; font-size: 1.0625rem; }
-.catalogo .entrada { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 44px var(--lado) 66px; background: var(--cielo); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 91% calc(100% - 4px), 78% calc(100% - 22px), 63% calc(100% - 3px), 47% calc(100% - 20px), 33% calc(100% - 6px), 18% calc(100% - 24px), 7% calc(100% - 8px), 0 calc(100% - 20px)); }
-.catalogo .entrada h1 { font-size: clamp(2.35rem, 6vw, 3.9rem); line-height: 1; }
-.catalogo .entrada p { max-width: 54ch; margin: 12px 0 0; }
+.catalogo h1, .catalogo h2 { font-family: var(--titulos); }
 .catalogo .grupo { display: flex; flex: none; }
 .catalogo .grupo img { width: 96px; height: 96px; }
 .catalogo .grupo img + img { margin-left: -16px; }
@@ -70,15 +44,6 @@ h1, h2, h3 { margin: 0; font-family: 'Baloo 2', sans-serif; line-height: 1.08; }
 .catalogo .empty { grid-column: 1 / -1; padding: 20px 0 40px; }
 .catalogo .empty h2 { font-size: 2rem; }
 
-.catalogo :focus-visible, .barra :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-.pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 32px var(--lado); background: var(--deep); color: #fff; }
-.pie p { margin: 0 auto 0 0; }
-.pie nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
-.pie a { display: inline-flex; align-items: center; min-height: 44px; }
-.pie :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-
-@media (min-width: 1440px) { :root { --ancho: 1320px; } }
 @media (max-width: 1100px) {
   .catalogo .catalog-tools { grid-template-columns: auto auto; justify-content: start; }
   .catalogo .search { grid-column: 1 / -1; }
@@ -90,9 +55,6 @@ h1, h2, h3 { margin: 0; font-family: 'Baloo 2', sans-serif; line-height: 1.08; }
 /* En celular cada clase es una fila: ilustración a la izquierda, datos a la
    derecha. Con la tarjeta grande las 39 clases medían 28 pantallas. */
 @media (max-width: 600px), (max-width: 900px) and (max-height: 500px) {
-  .barra .brand { flex-basis: 100%; }
-  .barra .enlaces { gap: 0 18px; }
-  .catalogo .entrada { padding-top: 24px; padding-bottom: 52px; }
   .catalogo .grupo { display: none; }
   .catalogo .catalog-main { padding-top: 0; padding-bottom: 96px; }
   .catalogo .catalog-tools { grid-template-columns: minmax(0, 1fr); }

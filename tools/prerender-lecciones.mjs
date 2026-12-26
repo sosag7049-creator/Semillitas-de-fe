@@ -64,6 +64,12 @@ const { LESSONS } = await cargarCatalogo();
 const { SERIES } = await import(pathToFileURL(join(RAIZ, 'series-data.js')).href);
 const porSlug = new Map(LESSONS.map((l) => [l.slug, l]));
 
+/** Misma barra y mismo pie que arma lesson-page.js: se copian de ahí para que
+ *  la página no cambie de aspecto al terminar de cargar. */
+const plantillaClase = readFileSync(join(RAIZ, 'lesson-page.js'), 'utf8');
+const BARRA = plantillaClase.match(/<header class="barra">[\s\S]*?<\/header>/)[0];
+const PIE = plantillaClase.match(/<footer class="pie">[\s\S]*?<\/footer>/)[0];
+
 function renderLeccionHtml(lesson, indice) {
   const anterior = LESSONS[(indice - 1 + LESSONS.length) % LESSONS.length];
   const siguiente = LESSONS[(indice + 1) % LESSONS.length];
@@ -88,43 +94,43 @@ function renderLeccionHtml(lesson, indice) {
     .join('');
 
   const manualidadHtml = lesson.craft
-    ? `<section><h2>Manualidad sugerida</h2><p>${esc(lesson.craft)}</p></section>`
+    ? `<section class="banda"><h2>Manualidad sugerida</h2><p>${esc(lesson.craft)}</p></section>`
     : '';
 
   const aplicacionHtml = lesson.application
-    ? `<section><h2>Aplicación semanal</h2><p>${esc(lesson.application)}</p></section>`
+    ? `<section class="banda"><h2>Aplicación semanal</h2><p>${esc(lesson.application)}</p></section>`
     : '';
 
   const versiculoHtml = lesson.memory?.text
-    ? `<section><h2>Versículo para memorizar</h2><blockquote><p>«${esc(lesson.memory.text)}»</p><footer>— ${esc(lesson.memory.reference)} (${esc(lesson.bibleVersion || 'Reina-Valera 1960')})</footer></blockquote></section>`
+    ? `<section class="banda"><h2>Versículo para memorizar</h2><blockquote><p>«${esc(lesson.memory.text)}»</p><footer>— ${esc(lesson.memory.reference)} (${esc(lesson.bibleVersion || 'Reina-Valera 1960')})</footer></blockquote></section>`
     : '';
 
   return [
     MARCA_INICIO,
-    `<header class="lesson-header"><nav class="wrap lesson-nav"><a class="brand" href="/">Semillitas de Fe</a><div class="nav-links"><a href="/lecciones/">Lecciones</a><a href="/series/">Planes</a><a href="/juegos/">Juegos</a><a href="/maestros/">Guía del maestro</a></div></nav></header>`,
-    `<main class="wrap lesson-static">`,
-    `<section class="lesson-hero">`,
+    BARRA,
+    `<main>`,
+    `<section class="entrada"><div>`,
     `<p class="lesson-meta">${esc(lesson.category)} · ${esc(lesson.reference)} · ${esc(lesson.age || '3 a 10 años')} · ${esc(lesson.duration || '60 minutos')} · ${esc(lesson.bibleVersion || 'Reina-Valera 1960')}</p>`,
     `<h1>${esc(lesson.title)}</h1>`,
     lesson.objective ? `<p class="lesson-lead"><strong>Verdad central:</strong> ${esc(lesson.objective)}</p>` : '',
-    `</section>`,
-    historiaHtml ? `<section><h2>Historia bíblica</h2>${historiaHtml}</section>` : '',
+    `</div></section>`,
+    historiaHtml ? `<section class="banda"><h2>Historia bíblica</h2>${historiaHtml}</section>` : '',
     versiculoHtml,
-    ideasHtml ? `<section><h2>Enseñanzas clave</h2><ul>${ideasHtml}</ul></section>` : '',
-    preguntasHtml ? `<section><h2>Preguntas para conversar</h2><ol>${preguntasHtml}</ol></section>` : '',
+    ideasHtml ? `<section class="banda"><h2>Enseñanzas clave</h2><ul>${ideasHtml}</ul></section>` : '',
+    preguntasHtml ? `<section class="banda"><h2>Preguntas para conversar</h2><ol>${preguntasHtml}</ol></section>` : '',
     pasosHtml
-      ? `<section><h2>Dinámica: ${esc(lesson.activity.title)}</h2><ol>${pasosHtml}</ol></section>`
+      ? `<section class="banda"><h2>Dinámica: ${esc(lesson.activity.title)}</h2><ol>${pasosHtml}</ol></section>`
       : '',
     manualidadHtml,
     aplicacionHtml,
-    lesson.prayer ? `<section><h2>Oración sugerida</h2><p>${esc(lesson.prayer)}</p></section>` : '',
-    `<nav class="lesson-pagination" aria-label="Navegación entre lecciones">`,
+    lesson.prayer ? `<section class="banda"><h2>Oración sugerida</h2><p>${esc(lesson.prayer)}</p></section>` : '',
+    `<nav class="vecinas" aria-label="Navegación entre lecciones">`,
     `<a href="/lecciones/${esc(anterior.slug)}/">← ${esc(anterior.title)}</a>`,
     `<a href="${esc(lesson.printable || '/printables.html')}">Material imprimible</a>`,
     `<a href="/lecciones/${esc(siguiente.slug)}/">${esc(siguiente.title)} →</a>`,
     `</nav>`,
     `</main>`,
-    `<footer class="lesson-footer"><div class="wrap"><p>Semillitas de Fe · Material bíblico gratuito basado en la Reina-Valera 1960 · Creado por Gerardo Sosa</p><nav class="legal-links"><a href="/">Inicio</a><a href="/lecciones/">Clases</a><a href="/acerca.html">Acerca de</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><a href="/contacto.html">Contacto</a></nav></div></footer>`,
+    PIE,
     MARCA_FIN,
   ].join('');
 }
@@ -187,7 +193,7 @@ const tarjetasSeries = [
         (l) => `<li><a href="/lecciones/${esc(l.slug)}/">${esc(l.title)}</a> (${esc(l.reference)})</li>`,
       )
       .join('');
-    return `<article class="series-card"><h2>${esc(serie.title)}</h2><p>${esc(serie.description)}</p><p><strong>Versículo clave:</strong> ${esc(serie.keyVerse)}</p><ol>${lista}</ol></article>`;
+    return `<article class="serie"><h2>${esc(serie.title)}</h2><p>${esc(serie.description)}</p><p><strong>Versículo clave:</strong> ${esc(serie.keyVerse)}</p><ol>${lista}</ol></article>`;
   }),
   MARCA_FIN,
 ].join('');

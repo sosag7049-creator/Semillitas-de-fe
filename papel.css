@@ -1,0 +1,89 @@
+/* ---------------------------------------------------------------------------
+ * papel.css — Lo común a todas las páginas interiores
+ *
+ * El sitio parece un salón de escuela dominical en papel recortado: colores
+ * planos a todo el ancho, bordes cortados a tijera (clip-path), rayas
+ * punteadas y títulos en Londrina Solid. Aquí viven los colores, la barra, la
+ * banda de entrada, los botones y el pie; cada página añade solo lo suyo.
+ * La portada lleva sus propios estilos en home.css.
+ * ------------------------------------------------------------------------ */
+:root {
+  --ink: #17364a; --deep: #12364c; --blue: #086f8b;
+  --papel: #fffaf0; --sol: #ffd045; --cielo: #8fd3e8; --teja: #cf452b; --hoja: #2a7347;
+  --titulos: 'Londrina Solid', 'Baloo 2', sans-serif;
+  --ancho: 1160px;
+  --lado: max(4vw, 16px, calc((100vw - var(--ancho)) / 2));
+  --raya: 3px dashed currentColor;
+  /* Un papel cortado a mano: nunca del todo recto. */
+  --recorte: polygon(1% 0, 98% 2%, 100% 97%, 2% 100%);
+  --recorte-2: polygon(0 3%, 99% 0, 98% 100%, 1% 97%);
+  --recorte-3: polygon(1% 1%, 52% 3%, 100% 0, 99% 98%, 48% 100%, 0 98%);
+}
+@media (min-width: 1440px) { :root { --ancho: 1320px; } }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--ink); font: 16px/1.5 Nunito, system-ui, sans-serif; }
+button, input, select, textarea, a { font: inherit; }
+button { color: inherit; cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; }
+h1, h2, h3 { margin: 0; font-family: var(--titulos); font-weight: 900; line-height: 1.04; text-wrap: balance; }
+main { outline: 0; font-size: 1.0625rem; }
+
+/* Barra superior */
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; min-height: 70px; padding: 8px var(--lado); background: var(--papel); }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.barra .brand { gap: 10px; font: 900 1.6rem/1 var(--titulos); }
+.barra .logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: #ffd45d; }
+.barra .enlaces { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.barra .enlaces a { font-weight: 900; font-size: .95rem; }
+.barra .enlaces a:hover, .barra .enlaces a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+/* Banda de entrada: cada sección tiene su color */
+.entrada { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 44px var(--lado) 66px; background: var(--cielo); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 91% calc(100% - 4px), 78% calc(100% - 22px), 63% calc(100% - 3px), 47% calc(100% - 20px), 33% calc(100% - 6px), 18% calc(100% - 24px), 7% calc(100% - 8px), 0 calc(100% - 20px)); }
+.entrada h1 { font-size: clamp(2.35rem, 6vw, 3.9rem); line-height: 1; }
+.entrada p { max-width: 54ch; margin: 12px 0 0; }
+.entrada.sol, .banda.sol { background: var(--sol); }
+.entrada.teja { background: var(--teja); color: #fff; }
+.entrada.hoja, .banda.hoja { background: var(--hoja); color: #fff; }
+
+/* Bandas de color dentro de una página */
+.banda { padding: 56px var(--lado); }
+.banda.corte { padding-block: 76px; clip-path: polygon(0 20px, 9% 5px, 21% 18px, 36% 2px, 52% 16px, 67% 4px, 81% 19px, 92% 6px, 100% 15px, 100% calc(100% - 16px), 90% calc(100% - 3px), 76% calc(100% - 19px), 61% calc(100% - 4px), 46% calc(100% - 17px), 30% calc(100% - 2px), 15% calc(100% - 20px), 0 calc(100% - 7px)); }
+.banda.cielo { background: var(--cielo); }
+.banda.noche { background: var(--deep); color: #fff; }
+.banda h2 { font-size: clamp(2rem, 4.6vw, 3rem); }
+.banda .bajada { max-width: 62ch; margin: 8px 0 0; }
+
+/* Botones y textos que se pulsan */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 26px; border: 0; background: var(--teja); color: #fff; font-weight: 900; font-size: 1.1rem; text-decoration: none; clip-path: polygon(0 6%, 52% 0, 100% 5%, 98.5% 96%, 46% 100%, 1.5% 94%); }
+.boton:hover { background: #b23820; }
+.boton.oscuro, .entrada.teja .boton { background: var(--deep); }
+.boton.oscuro:hover, .entrada.teja .boton:hover { background: #0a2638; }
+.boton:disabled { background: #55656f; cursor: default; }
+.suelto { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.suelto:hover { text-decoration-thickness: 4px; }
+.suelto:disabled { opacity: .7; text-decoration: none; cursor: default; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.noche :focus-visible, .hoja :focus-visible, .teja :focus-visible, .pie :focus-visible { outline-color: #fff; }
+/* clip-path recorta el contorno: el foco del botón se marca por dentro. */
+.boton:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+
+/* Pie */
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 32px var(--lado); background: var(--deep); color: #fff; }
+.pie p { margin: 0 auto 0 0; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) {
+  .barra .brand { flex-basis: 100%; }
+  .barra .enlaces { gap: 0 18px; }
+  .entrada { padding-top: 24px; padding-bottom: 52px; }
+  .banda { padding-block: 36px; }
+  .banda.corte { padding-block: 58px; }
+  /* Sitio para el botón flotante de la cuenta. */
+  .pie { padding-bottom: 96px; }
+}

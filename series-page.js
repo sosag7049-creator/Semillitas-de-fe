@@ -94,10 +94,12 @@ function proximoDomingo() {
   return faltan === 0 ? `hoy, ${texto}` : `el domingo ${texto}`;
 }
 
-const ICO_BOOK = '<svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 1.5v-16Z"/></svg>';
-const ICO_PRINT = '<svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="5" rx="1"/><rect x="4" y="8" width="16" height="9" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>';
-const ICO_ROUTE = '<svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></svg>';
-const ICO_CHECK = '<svg class="ui-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>';
+
+/** Dibujo de portada de una clase, a tamaño de miniatura. */
+const dibujo = (lesson) =>
+  lesson.coverImage
+    ? `<img src="${safe(lesson.coverImage.replace(/\.webp$/, '-800.webp'))}" alt="" width="300" height="200" loading="lazy" decoding="async">`
+    : '';
 
 function pintarProxima() {
   const caja = document.getElementById('next');
@@ -105,27 +107,25 @@ function pintarProxima() {
   if (!caja) return;
 
   if (!dato) {
-    caja.innerHTML = `
-      <div class="next-emoji">${ICO_CHECK}</div>
-      <div>
-        <span class="label">¿Qué enseño este domingo?</span>
+    caja.classList.add('sin-dibujo');
+    caja.innerHTML = `<div>
         <h2>Terminaste todos los planes</h2>
-        <p class="meta">Puedes repetir una serie con un grupo nuevo o revisar el catálogo completo.</p>
-      </div>
-      <a class="next-go" href="/lecciones/">Ver las 39 clases</a>`;
+        <p>Puedes repetir uno con un grupo nuevo o elegir clases sueltas.</p>
+        <p class="fila"><a class="boton" href="/lecciones/">Ver las 39 clases</a></p>
+      </div>`;
     return;
   }
 
   const { serie, lesson } = dato;
   const semana = serie.lessons.indexOf(lesson) + 1;
-  caja.innerHTML = `
-    <div class="next-emoji">${ICO_ROUTE}</div>
+  caja.classList.toggle('sin-dibujo', !lesson.coverImage);
+  caja.innerHTML = `${dibujo(lesson)}
     <div>
-      <span class="label">¿Qué enseño ${safe(proximoDomingo())}?</span>
+      <p>Para ${safe(proximoDomingo())}:</p>
       <h2>${safe(lesson.title)}</h2>
-      <p class="meta">Semana ${semana} de ${serie.total} · <b>${safe(serie.title)}</b> · ${ICO_BOOK} ${safe(lesson.reference)}</p>
-    </div>
-    <a class="next-go" href="/lecciones/${safe(lesson.slug)}/">Abrir la clase →</a>`;
+      <p>${safe(lesson.reference)}. Es la semana ${semana} de ${serie.total} de «${safe(serie.title)}».</p>
+      <p class="fila"><a class="boton" href="/lecciones/${safe(lesson.slug)}/">Abrir la clase</a></p>
+    </div>`;
 }
 
 function pintarSeries() {
@@ -134,55 +134,41 @@ function pintarSeries() {
 
   grid.innerHTML = series
     .map((serie) => {
-      const pct = serie.total ? Math.round((serie.hechas / serie.total) * 100) : 0;
-      const terminada = serie.hechas === serie.total;
+      const pct = Math.round((serie.hechas / serie.total) * 100);
       const destino = serie.siguiente || serie.lessons[0];
 
       const semanas = serie.lessons
         .map((lesson, i) => {
           const hecha = completada(lesson);
           return `<li class="week${hecha ? ' is-done' : ''}">
-            <span class="week-no">${hecha ? '✓' : String(i + 1).padStart(2, '0')}</span>
+            <span class="week-no">${hecha ? '<span aria-hidden="true">✓</span><span class="visually-hidden">Hecha</span>' : i + 1}</span>
             <span class="week-title">
               <a href="/lecciones/${safe(lesson.slug)}/">${safe(lesson.title)}</a>
-              <span class="week-ref">${ICO_BOOK} ${safe(lesson.reference)}</span>
+              <span class="week-ref">${safe(lesson.reference)}</span>
             </span>
-            <a class="week-print" href="/printables.html?leccion=${safe(lesson.id)}">${ICO_PRINT} Imprimir</a>
+            <a class="week-print" href="/printables.html?leccion=${safe(lesson.id)}" aria-label="Imprimir ${safe(lesson.title)}">Imprimir</a>
           </li>`;
         })
         .join('');
 
-      return `<article class="serie-card tono-${safe(serie.tone)}">
-        <div class="serie-top">
-          <span class="serie-emoji" aria-hidden="true">${ICO_ROUTE}</span>
-          <div>
-            <h2>${safe(serie.title)}</h2>
-            <p class="serie-tagline">${safe(serie.tagline)}</p>
-          </div>
-        </div>
-        <div class="serie-body">
-          <div class="serie-badges">
-            <span class="badge weeks">${serie.total} semanas</span>
-            <span class="badge">${safe(serie.audience)}</span>
-            ${terminada ? '<span class="badge done">✓ Completada</span>' : ''}
-          </div>
+      // La barra de avance solo aparece cuando ya hay algo que mostrar.
+      const avance = serie.hechas
+        ? `<div class="progress" role="img" aria-label="Avance: ${serie.hechas} de ${serie.total} clases"><i style="width:${pct}%"></i></div>
+          <p>${serie.hechas === serie.total ? 'Plan terminado.' : `Llevas ${serie.hechas} de ${serie.total} clases.`}</p>`
+        : '';
+
+      return `<article class="serie">
+          <div class="serie-dibujos" aria-hidden="true">${serie.lessons.slice(0, 4).map(dibujo).join('')}</div>
+          <h2>${safe(serie.title)}</h2>
+          <p class="serie-duracion">${serie.total} semanas, ${safe(serie.audience)}</p>
           <p>${safe(serie.description)}</p>
-          <p class="serie-verse">${safe(serie.keyVerse)}</p>
-          <div class="progress" role="img" aria-label="Avance: ${serie.hechas} de ${serie.total} clases">
-            <i style="width:${pct}%"></i>
-          </div>
-          <p class="progress-text">${serie.hechas} de ${serie.total} clases completadas</p>
-          <div class="serie-actions">
-            <button class="serie-toggle" type="button"
-                    aria-expanded="false" aria-controls="weeks-${safe(serie.id)}">
-              Ver el plan
-            </button>
-            <a class="serie-start" href="/lecciones/${safe(destino.slug)}/">
-              ${serie.hechas ? 'Continuar' : 'Empezar'} →
-            </a>
-          </div>
+          ${avance}
+          <p class="fila">
+            <a class="boton" href="/lecciones/${safe(destino.slug)}/" aria-label="${serie.hechas ? 'Continuar' : 'Empezar'}: ${safe(serie.title)}">${serie.hechas ? 'Continuar' : 'Empezar'}</a>
+            <button class="suelto serie-toggle" type="button"
+                    aria-expanded="false" aria-controls="weeks-${safe(serie.id)}">Ver las semanas</button>
+          </p>
           <ol class="weeks" id="weeks-${safe(serie.id)}" hidden>${semanas}</ol>
-        </div>
       </article>`;
     })
     .join('');
@@ -196,17 +182,11 @@ document.getElementById('seriesGrid')?.addEventListener('click', (event) => {
   if (!lista) return;
   const abierto = boton.getAttribute('aria-expanded') === 'true';
   boton.setAttribute('aria-expanded', String(!abierto));
-  boton.textContent = abierto ? 'Ver el plan' : 'Ocultar el plan';
+  boton.textContent = abierto ? 'Ver las semanas' : 'Ocultar las semanas';
   lista.hidden = abierto;
 });
 
 pintarSeries();
 pintarProxima();
 
-const total = series.reduce((suma, serie) => suma + serie.total, 0);
-const linea = document.getElementById('seriesIntro');
-if (linea) {
-  linea.textContent = `${series.length} planes · ${total} clases programadas · las mismas 39 lecciones, ordenadas de distintas formas`;
-}
-
-await import('/auth.js?v=19');
+await import('/auth.js?v=20');

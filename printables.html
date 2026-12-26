@@ -14,35 +14,31 @@
   <meta property="og:description" content="Hojas para colorear, versículos, tarjetas y actividades listas para imprimir. Material gratuito para maestros de niños de 3 a 10 años.">
   <meta property="og:url" content="https://semillitasbiblicas.space/printables.html"><meta property="og:image" content="https://semillitasbiblicas.space/images/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Material imprimible · Semillitas de Fe"><meta name="twitter:description" content="Hojas para colorear, versículos, tarjetas y actividades listas para imprimir."><meta name="twitter:image" content="https://semillitasbiblicas.space/images/compartir.jpg">
-  <link rel="stylesheet" href="/printables-page.css?v=3">
+  <link rel="stylesheet" href="/papel.css?v=1"><link rel="stylesheet" href="/printables-page.css?v=4">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Material imprimible · Semillitas de Fe","description":"Hojas para colorear, versículos, tarjetas y actividades listas para imprimir, para maestros de niños de 3 a 10 años.","url":"https://semillitasbiblicas.space/printables.html","inLanguage":"es","isFamilyFriendly":true,"isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Semillitas de Fe","url":"https://semillitasbiblicas.space/"}}</script>
-<link rel="preload" href="/fonts/baloo-2-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/accessibility.css?v=2"></head>
+<link rel="preload" href="/fonts/londrina-solid-latin-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/accessibility.css?v=3"></head>
 <body><a class="skip-link" href="#printRoot">Saltar al contenido principal</a>
-  <header class="print-toolbar">
-    <div class="toolbar-inner">
-      <a class="print-brand" href="/"><span aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d5b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><path d="M12 13C8 13 5 10.5 5 6.5c4 0 7 2.5 7 6.5Z" fill="#2f855a"/><path d="M12 11c0-3.8 2.8-6.5 6.5-6.5 0 3.8-2.7 6.5-6.5 6.5Z" fill="#4aa06e"/></svg></span><strong>Semillitas de Fe</strong></a>
-      <div class="toolbar-field">
-        <label for="lessonSelect">Lección</label>
-        <select id="lessonSelect" aria-label="Elegir lección"></select>
-      </div>
-      <div class="toolbar-actions">
-        <button class="toolbar-button secondary" id="printPage">Imprimir esta hoja</button>
-        <button class="toolbar-button secondary" id="printAll">Imprimir cuadernillo</button>
-        <button class="toolbar-button primary" id="downloadPdf">Guardar como PDF</button>
-      </div>
+  <header class="barra"><a class="brand" href="/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1d5b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><path d="M12 13C8 13 5 10.5 5 6.5c4 0 7 2.5 7 6.5Z" fill="#2f855a"/><path d="M12 11c0-3.8 2.8-6.5 6.5-6.5 0 3.8-2.7 6.5-6.5 6.5Z" fill="#4aa06e"/></svg></span> Semillitas de Fe</a><nav class="enlaces" aria-label="Navegación principal"><a href="/lecciones/">Lecciones</a><a href="/series/">Planes</a><a href="/juegos/">Juegos</a><a href="/printables.html" aria-current="page">Imprimibles</a></nav></header>
+  <div class="print-toolbar">
+    <div class="toolbar-field"><label for="lessonSelect">Hojas de la clase</label><select id="lessonSelect"></select></div>
+    <div class="fila toolbar-actions">
+      <button class="boton" type="button" id="printAll">Imprimir las seis</button>
+      <button class="suelto" type="button" id="printPage">Imprimir solo una</button>
+      <button class="suelto" type="button" id="downloadPdf">Guardar como PDF</button>
     </div>
-    <nav class="page-tabs" id="pageTabs" aria-label="Partes del cuadernillo">
-      <button class="active" data-page="guide">1 · Maestro</button>
-      <button data-page="activity">2 · Actividad</button>
-      <button data-page="cards">3 · Tarjetas</button>
-      <button data-page="questions">4 · Preguntas</button>
-      <button data-page="family">5 · Familia</button>
-      <button data-page="preschool">6 · Dibujo y trazos (3–5)</button>
+    <nav class="page-tabs" id="pageTabs" aria-label="Las seis hojas">
+      <button type="button" class="active" data-page="guide">Maestro</button>
+      <button type="button" data-page="activity">Actividad</button>
+      <button type="button" data-page="cards">Tarjetas</button>
+      <button type="button" data-page="questions">Preguntas</button>
+      <button type="button" data-page="family">Familia</button>
+      <button type="button" data-page="preschool">Dibujo y trazos, 3 a 5 años</button>
     </nav>
-  </header>
+  </div>
   <main id="printRoot" class="print-root" aria-live="polite" tabindex="-1"></main>
-  <p class="screen-help">También puedes pulsar <strong>Imprimir</strong> y elegir “Guardar como PDF”.</p>
-  <script type="module" src="/printables-page.js?v=5"></script>
+  <p class="screen-help">Para guardarlas, elige “Guardar como PDF” en la ventana de imprimir.</p>
+  <footer class="pie"><p>Semillitas de Fe. Creado por Gerardo Sosa.</p><nav aria-label="Información del sitio"><a href="/maestros/">Guía del maestro</a><a href="/acerca.html">Acerca de</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos</a><a href="/contacto.html">Contacto</a></nav></footer>
+  <script type="module" src="/printables-page.js?v=6"></script>
 <script src="/pwa-register.js?v=1" defer></script>
 </body>
 </html>
