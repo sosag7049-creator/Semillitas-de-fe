@@ -14,16 +14,16 @@
  */
 
 import { SERIES } from '/series-data.js?v=3';
+import { coincide } from '/buscador.js?v=1';
 
 const PARTES = ['story', 'bible', 'video', 'activity', 'quiz'];
-const llano = (texto) => String(texto ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const clases = [...document.querySelectorAll('#mural a[data-id]')].map((enlace) => ({
   enlace,
   id: enlace.dataset.id,
   slug: enlace.dataset.slug,
   titulo: enlace.querySelector('b').textContent,
-  busca: llano(`${enlace.textContent} ${enlace.dataset.busca}`),
+  busca: `${enlace.textContent} ${enlace.dataset.busca}`,
 }));
 const porId = new Map(clases.map((clase) => [clase.id, clase]));
 const porSlug = new Map(clases.map((clase) => [clase.slug, clase]));
@@ -45,10 +45,9 @@ const campo = document.getElementById('buscarHistoria');
 const cuenta = document.getElementById('cuentaHistorias');
 
 function buscar() {
-  const palabras = llano(campo.value).split(/\s+/).filter(Boolean);
   let visibles = 0;
   for (const clase of clases) {
-    const sale = palabras.every((palabra) => clase.busca.includes(palabra));
+    const sale = coincide(clase.busca, campo.value);
     clase.enlace.hidden = !sale;
     if (sale) visibles += 1;
   }
@@ -57,7 +56,7 @@ function buscar() {
   });
   cuenta.textContent = !visibles
     ? 'No encontramos esa historia. Prueba con un personaje, como Noé o Ester.'
-    : `${visibles} ${visibles === 1 ? 'historia' : 'historias'}${palabras.length ? '' : ', en el orden de la Biblia'}`;
+    : `${visibles} ${visibles === 1 ? 'historia' : 'historias'}${campo.value.trim() ? '' : ', en el orden de la Biblia'}`;
 }
 
 if (campo && cuenta) {

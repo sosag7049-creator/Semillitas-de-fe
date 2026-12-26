@@ -1,90 +1,112 @@
+/* ---------------------------------------------------------------------------
+ * lessons-page.css — /lecciones/, con el mismo papel recortado de la portada
+ *
+ * Todo cuelga de `.catalogo` para ganarles a las hojas de la cuenta, que se
+ * cargan después, y para no tocar sus ventanas.
+ * ------------------------------------------------------------------------ */
+:root { --ink: #17364a; --blue: #086f8b; --deep: #12364c; --mint: #dff5e6; --sky: #dff5ff; --sun: #ffd45d; --orange: #ff8659; --paper: #fffdf7; --white: #fff; --line: #dce8ea; --shadow: 0 12px 34px rgba(21,60,78,.12);
+  --papel: #fffaf0; --sol: #ffd045; --cielo: #8fd3e8; --ancho: 1160px; --lado: max(4vw, 16px, calc((100vw - var(--ancho)) / 2)); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--ink); font: 16px/1.5 Nunito, system-ui, sans-serif; }
+button, input, a { font: inherit; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: 'Baloo 2', sans-serif; line-height: 1.08; }
 
-:root{--ink:#17364a;--blue:#086f8b;--deep:#12364c;--mint:#dff5e6;--sky:#dff5ff;--sun:#ffd45d;--orange:#ff8659;--paper:#fffdf7;--white:#fff;--line:#dce8ea;--shadow:0 12px 34px rgba(21,60,78,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f5fbf8,#fffdf7 520px);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif}button,input,a{font:inherit}a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.08;margin:0}
-.catalog-header{position:sticky;top:0;z-index:30;border-bottom:1px solid #dbe9e6;background:#fffdf7ed;backdrop-filter:blur(16px)}.catalog-nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem 'Baloo 2'}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--sun)}.nav-actions{display:flex;align-items:center;gap:10px}.nav-actions a{text-decoration:none;font-weight:900}.home-link{padding:10px 14px;border:1px solid #d3e3e2;border-radius:999px;background:#fff}
-.catalog-hero{padding:70px 0 46px}.catalog-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}.kicker{display:inline-flex;padding:7px 13px;border:2px solid #c9e3e7;border-radius:999px;background:#fff;color:var(--blue);font-weight:900}.catalog-hero h1{max-width:780px;margin:15px 0 12px;font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-.035em}.catalog-hero h1 span{color:var(--blue)}.catalog-hero p{max-width:700px;margin:0;font-size:1.15rem;color:#4d6b78}.catalog-note{padding:28px;border:1px solid #d8e8df;border-radius:28px;background:linear-gradient(145deg,#eaf8ee,#e8f7ff);box-shadow:var(--shadow)}.catalog-note b{display:block;margin-bottom:8px;font:800 1.45rem 'Baloo 2'}.catalog-note p{font-size:1rem}.catalog-count{display:inline-flex;margin-top:16px;padding:8px 12px;border-radius:999px;background:#fff;color:var(--blue);font-weight:900}
-.catalog-main{padding:12px 0 76px}.catalog-tools{position:sticky;top:83px;z-index:20;display:grid;grid-template-columns:1fr auto;gap:14px;margin-bottom:28px;padding:14px;border:1px solid #dae7e6;border-radius:20px;background:#fffdf7ed;backdrop-filter:blur(14px);box-shadow:0 10px 30px #17364a0d}.search{min-width:0;padding:13px 16px;border:2px solid #cfe0e3;border-radius:14px;background:#fff}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid #d6e4e6;border-radius:999px;padding:9px 14px;background:#fff;font-weight:900;cursor:pointer}.chip.active{border-color:var(--blue);background:var(--blue);color:#fff}.result-line{margin:0 0 16px;color:#5c7783;font-weight:800}
-.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.lesson-card{position:relative;display:flex;min-width:0;overflow:hidden;flex-direction:column;border:1px solid var(--line);border-radius:25px;background:#fff;box-shadow:0 8px 24px #17364a12;transition:transform .2s ease,box-shadow .2s ease}.lesson-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.lesson-cover{display:block;width:100%;height:clamp(205px,18vw,235px);object-fit:cover;object-position:center;background:linear-gradient(160deg,#eaf7ef,#d8eef6 60%,#fff4d6);transition:transform .45s ease,filter .3s ease}.lesson-card:hover .lesson-cover,.lesson-card:focus-within .lesson-cover{transform:scale(1.035)}.lesson-body{display:flex;flex:1;flex-direction:column;padding:20px}.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.lesson-number{padding:6px 10px;border-radius:999px;background:var(--sky);color:var(--blue);font-size:.8rem;font-weight:900}.lesson-category{color:#617a85;font-size:.78rem;font-weight:900}.lesson-card h2{margin:13px 0 7px;font-size:1.6rem}.lesson-card p{margin:0 0 13px;color:#55707c}.lesson-reference{margin-top:auto;color:var(--blue);font-weight:900}.lesson-status{display:inline-flex;width:max-content;margin-top:10px;padding:6px 10px;border-radius:999px;background:#f1f6f6;color:#58717c;font-size:.78rem;font-weight:900}.lesson-status.progress{background:#fff2c8;color:#735713}.lesson-status.complete{background:#dff5e6;color:#28633a}.lesson-actions{display:grid;gap:9px;margin-top:16px}.open,.print-link{display:flex;min-height:46px;align-items:center;justify-content:center;border-radius:999px;text-align:center;text-decoration:none;font-weight:900}.open{background:#def2d1;color:#214c2a}.print-link{border:1px solid #cfe1e4;background:#fff;color:var(--blue)}.favorite-auth-btn{border-radius:999px!important}.empty{grid-column:1/-1;padding:44px;border:1px dashed #c9dfe0;border-radius:24px;background:#fff;text-align:center}.catalog-footer{padding:34px 0;background:#0d293b;color:#d2e5ed}.catalog-footer .wrap{display:flex;justify-content:space-between;gap:20px}.catalog-footer strong{color:#fff;font:800 1.25rem 'Baloo 2'}
-@media(max-width:900px){.catalog-hero-grid{grid-template-columns:1fr}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-tools{grid-template-columns:1fr}.catalog-note{max-width:650px}}
-@media(max-width:600px){
-  .catalog-nav{min-height:64px}
-  .brand{font-size:1.08rem}.logo{width:38px;height:38px}
-  .nav-actions .home-label{display:none}.home-link{display:grid;width:44px;height:44px;place-items:center;padding:0}
-  .catalog-hero{padding:34px 0 26px}.catalog-hero-grid{gap:22px}
-  .catalog-hero h1{margin:12px 0 10px;font-size:clamp(2.35rem,11.5vw,3rem);line-height:1}
-  .catalog-hero p{font-size:1rem;line-height:1.5}
-  .catalog-note{padding:19px;border-radius:20px}.catalog-note b{font-size:1.25rem}.catalog-note p{margin:0;line-height:1.45}.catalog-count{margin-top:12px}
-  .catalog-main{padding:4px 0 54px}
-  .catalog-tools{position:static;gap:10px;margin-bottom:20px;padding:11px;border-radius:17px}
-  .search{min-height:48px;width:100%}
-  .filters{flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;min-height:42px;padding:8px 13px}
-  .result-line{margin-bottom:12px}
-  .lesson-grid{grid-template-columns:1fr;gap:18px}
-  .lesson-card{border-radius:21px}
-  .lesson-cover{height:min(55vw,215px);min-height:178px;object-position:center 42%}
-  .lesson-body{padding:17px}
-  .lesson-card h2{margin-top:11px;font-size:1.45rem}
-  .lesson-card p{line-height:1.45}
-  .lesson-actions{gap:8px;margin-top:14px}
-  .lesson-actions a,.favorite-auth-btn{width:100%;min-height:48px;border-radius:999px!important}
-  .catalog-footer .wrap{flex-direction:column}
+/* Barra superior */
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; min-height: 70px; padding: 8px var(--lado); background: var(--papel); }
+.barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.barra .brand { gap: 10px; font: 900 1.6rem/1 'Londrina Solid', 'Baloo 2', sans-serif; }
+.barra .logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--sun); }
+.barra .enlaces { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.barra .enlaces a { font-weight: 900; font-size: .95rem; }
+.barra .enlaces a:hover, .barra .enlaces a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+.catalogo h1, .catalogo h2 { font-family: 'Londrina Solid', 'Baloo 2', sans-serif; font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+
+/* Banda de entrada */
+.catalogo { outline: 0; font-size: 1.0625rem; }
+.catalogo .entrada { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding: 44px var(--lado) 66px; background: var(--cielo); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 91% calc(100% - 4px), 78% calc(100% - 22px), 63% calc(100% - 3px), 47% calc(100% - 20px), 33% calc(100% - 6px), 18% calc(100% - 24px), 7% calc(100% - 8px), 0 calc(100% - 20px)); }
+.catalogo .entrada h1 { font-size: clamp(2.35rem, 6vw, 3.9rem); line-height: 1; }
+.catalogo .entrada p { max-width: 54ch; margin: 12px 0 0; }
+.catalogo .grupo { display: flex; flex: none; }
+.catalogo .grupo img { width: 96px; height: 96px; }
+.catalogo .grupo img + img { margin-left: -16px; }
+
+/* Buscador y filtros */
+.catalogo .catalog-main { padding: 12px var(--lado) 76px; }
+.catalogo .catalog-tools { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; align-items: end; gap: 10px 36px; padding: 12px 0 14px; background: var(--papel); border-bottom: 3px dashed var(--ink); }
+.catalogo .search { width: 100%; min-width: 0; height: 52px; padding: 0 4px; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-weight: 700; font-size: 1.12rem; }
+.catalogo .search::placeholder { color: #50616d; opacity: 1; }
+.catalogo .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 0; padding: 0; border: 0; }
+.catalogo .filters span { flex-basis: 100%; font-size: .9rem; }
+.catalogo .chip { flex: none; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-weight: 700; cursor: pointer; }
+.catalogo .chip:hover { text-decoration: underline; text-underline-offset: 6px; }
+.catalogo .chip.active { font-weight: 900; text-decoration: underline; text-decoration-color: #e2553a; text-decoration-thickness: 4px; text-underline-offset: 7px; }
+.catalogo .result-line { margin: 18px 0; font-weight: 700; }
+
+/* Las clases */
+.catalogo .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 36px 28px; }
+.catalogo .lesson-card { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.catalogo .lesson-cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #dcebe8; clip-path: polygon(1% 0, 98% 2%, 100% 97%, 2% 100%); }
+.catalogo .lesson-card:nth-child(3n+2) .lesson-cover { clip-path: polygon(0 3%, 99% 0, 98% 100%, 1% 97%); }
+.catalogo .lesson-card:nth-child(3n) .lesson-cover { clip-path: polygon(1% 1%, 52% 3%, 100% 0, 99% 98%, 48% 100%, 0 98%); }
+.catalogo .lesson-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 12px; }
+.catalogo .lesson-card h2 { font-size: 1.75rem; line-height: 1.02; }
+/* Toda la ficha abre la clase; la impresora queda por encima, aparte. */
+.catalogo .lesson-card .open { display: inline; width: auto; min-height: 0; padding: 0; border-radius: 0; background: none; text-align: left; text-decoration: none; line-height: inherit; }
+.catalogo .open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.catalogo .lesson-card:hover .open { text-decoration: underline; text-decoration-thickness: 3px; }
+.catalogo .open:focus-visible { outline: 0; }
+.catalogo .open:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 4px; }
+.catalogo .lesson-card p { margin: 6px 0 0; }
+.catalogo .lesson-number { font-size: .9rem; }
+.catalogo .lesson-reference { font-weight: 900; }
+.catalogo .lesson-status, .catalogo .ideal-badge { margin-top: 8px; padding: 2px 10px; background: var(--sol); font-weight: 900; font-size: .9rem; clip-path: polygon(0 6%, 99% 0, 100% 95%, 1% 100%); }
+.catalogo .lesson-status.complete { background: #2a7347; color: #fff; }
+.catalogo .age-note { display: grid; gap: 2px; margin-top: 10px; padding-left: 12px; border-left: 3px dashed var(--ink); }
+.catalogo .age-note span + b { margin-top: 6px; }
+.catalogo .print-link { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; font-weight: 700; }
+.catalogo .empty { grid-column: 1 / -1; padding: 20px 0 40px; }
+.catalogo .empty h2 { font-size: 2rem; }
+
+.catalogo :focus-visible, .barra :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 32px var(--lado); background: var(--deep); color: #fff; }
+.pie p { margin: 0 auto 0 0; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; }
+.pie :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 1440px) { :root { --ancho: 1320px; } }
+@media (max-width: 1100px) {
+  .catalogo .catalog-tools { grid-template-columns: auto auto; justify-content: start; }
+  .catalogo .search { grid-column: 1 / -1; }
 }
-/* Enlaces legales en el pie. */
-.legal-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;font-weight:800}
-.legal-links a{color:#bcd9e6;text-decoration:none}
-.legal-links a:hover{text-decoration:underline}
-
-/* ------------------------------------------------- filtro por edad (v5) */
-.age-filters{grid-column:1/-1;align-items:center;padding-top:12px;border-top:1px dashed #dde9ea}
-.age-label{margin-right:4px;color:#50707d;font-weight:900}
-.chip-age{display:inline-flex;align-items:center;gap:6px}
-.chip-age.active{border-color:#27775a;background:#27775a;color:#fff}
-.ideal-badge{display:inline-flex;width:max-content;margin:0 0 9px;padding:5px 10px;border-radius:999px;background:#fff1c9;color:#6d5410;font-size:.78rem;font-weight:900}
-.age-note{display:grid;gap:2px;margin:0 0 13px;padding:12px 14px;border-radius:14px;font-size:.93rem;line-height:1.45}
-.age-note b{color:#2d5a4a;font-size:.82rem;letter-spacing:.02em}
-.age-note b+span{margin-bottom:6px}
-.age-note span:last-child{margin-bottom:0}
-.age-note.age-small{background:#f2fbf4;border:1px solid #d9efdd;color:#3d5f50}
-.age-note.age-big{background:#f1f8fc;border:1px solid #d7e8f2;color:#3b5d6e}
-.age-note.age-big b{color:#2b5468}
-@media(max-width:600px){
-  .age-filters{flex-wrap:nowrap;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-  .age-filters::-webkit-scrollbar{display:none}
-  .age-label{flex:0 0 auto}
-  .age-note{padding:11px 13px}
+@media (max-width: 900px) {
+  .catalogo .catalog-tools { position: static; }
+  .catalogo .grupo img { width: 72px; height: 72px; }
 }
-
-/* ------------------------------------------- tarjetas compactas en celular
-   Con la tarjeta grande, las 39 clases medían unas 28 pantallas. Aquí cada una
-   es una fila: ilustración a la izquierda y datos a la derecha. Toda la fila
-   abre la clase (el enlace «Abrir clase completa» la cubre entera, y su texto
-   sigue ahí para los lectores de pantalla) y la impresora queda aparte. */
-@media(max-width:600px),(max-width:900px) and (max-height:500px){
-  .catalog-tools{position:static}
-  .lesson-grid{gap:12px}
-  .lesson-card{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:128px;border-radius:18px;box-shadow:0 4px 14px #17364a0f}
-  .lesson-card:hover{transform:none}
-  .lesson-card:active{background:#f3faf8}
-  .lesson-card:focus-within{outline:3px solid var(--blue);outline-offset:2px}
-  .lesson-card:focus-within:not(:has(:focus-visible)){outline:0}
-  .lesson-card>a{grid-column:1/-1;padding:14px;text-decoration:none}
-  .lesson-cover{height:100%;min-height:0;position:absolute;inset:0 auto 0 0;width:104px;object-position:center}
-  .lesson-card:hover .lesson-cover,.lesson-card:focus-within .lesson-cover{transform:none}
-  .lesson-body{grid-column:2;padding:11px 12px 11px 13px}
-  .lesson-top{justify-content:flex-start;gap:6px}
-  .lesson-number{padding:0;background:none;font-size:.75rem}
-  .lesson-category{font-size:.75rem}.lesson-category::before{content:"· "}
-  .lesson-card h2{margin:2px 0 3px;font-size:1.22rem}
-  .lesson-body>p{display:-webkit-box;overflow:hidden;margin:0 0 6px;font-size:.92rem;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .ideal-badge{margin:2px 0 5px;padding:2px 9px}
-  .age-note{margin:0 0 8px;padding:8px 10px;font-size:.88rem;line-height:1.38}
-  .lesson-reference{padding-right:44px;font-size:.88rem;line-height:1.35}
-  .lesson-reference .ui-ico{vertical-align:-2px}
-  .lesson-status{margin-top:6px;padding:3px 9px}
-  .lesson-status:not(.progress):not(.complete){display:none}
-  .lesson-actions{display:block;margin:0}
-  .lesson-actions .open{position:absolute;inset:0;z-index:1;width:auto;min-height:0;border-radius:18px!important;background:none;font-size:0}
-  .lesson-actions .open:focus-visible{outline:0}
-  .lesson-actions .print-link{position:absolute;right:4px;bottom:4px;z-index:2;width:44px;height:44px;min-height:0;border:0;background:none;font-size:0}
-  .print-link .ui-ico{width:19px;height:19px}
+/* En celular cada clase es una fila: ilustración a la izquierda, datos a la
+   derecha. Con la tarjeta grande las 39 clases medían 28 pantallas. */
+@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) {
+  .barra .brand { flex-basis: 100%; }
+  .barra .enlaces { gap: 0 18px; }
+  .catalogo .entrada { padding-top: 24px; padding-bottom: 52px; }
+  .catalogo .grupo { display: none; }
+  .catalogo .catalog-main { padding-top: 0; padding-bottom: 96px; }
+  .catalogo .catalog-tools { grid-template-columns: minmax(0, 1fr); }
+  .catalogo .lesson-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .catalogo .lesson-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: 14px; padding: 14px 0; }
+  .catalogo .lesson-card + .lesson-card { border-top: 2px dashed #17364a66; }
+  .catalogo .lesson-card:active { background: #fff1c9; }
+  .catalogo .lesson-cover { aspect-ratio: 1; }
+  .catalogo .lesson-body { min-height: 116px; padding: 0 44px 0 0; }
+  .catalogo .lesson-card h2 { font-size: 1.5rem; }
+  .catalogo .lesson-card p { margin-top: 3px; font-size: 1rem; line-height: 1.35; }
+  .catalogo .print-link { position: absolute; right: -8px; bottom: 8px; width: 44px; justify-content: center; margin: 0; font-size: 0; }
+  .catalogo .print-link .ui-ico { width: 21px; height: 21px; }
+}
+@media (min-width: 601px) and (max-width: 900px) and (max-height: 500px) {
+  .catalogo .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 }

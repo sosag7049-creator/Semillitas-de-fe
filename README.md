@@ -36,6 +36,7 @@ desde la rama `main`.
 index.html              Portada (lleva su propio catálogo, ver más abajo)
 home.js  home.css       Accesos rápidos, destacadas, planes y «continúa donde quedaste»
 home-destacadas.js      ⭐ Clase de la semana, orden del mural, situaciones y materiales
+buscador.js             Cómo busca clases el sitio: sin tildes ni mayúsculas
 home-dock.js/.css       El único botón flotante y su bandeja (agenda, cuenta…)
 maestros/index.html     Guía del maestro: método, programa de clase, videos y canales
 lecciones/index.html    Listado de las 39 clases
