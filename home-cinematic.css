@@ -31,14 +31,15 @@
 @media(max-width:900px){/* Pantallas pequeñas y verticales: la escena es un paisaje 16:9. Con `cover` se escalaría
    ~2x y se recortarían los laterales (el sol, a la derecha, se perdería), por lo que todo
    se veía enorme. En cambio, se muestra completa, en su tamaño natural, como una franja en
-   la parte superior del hero; el contenido queda debajo sobre el fondo oscuro. */
-.hero-cinematic{min-height:auto;align-items:start;padding:calc(56.25vw + 16px) 0 40px}
-.hero-scene{background-size:100% auto;background-position:center top}
+   la parte superior del hero; el contenido queda debajo sobre el fondo oscuro.
+   Se usa .hero.hero-cinematic porque auth-fixes.css (cargado después) redefine .hero. */
+.hero.hero-cinematic{min-height:auto;align-items:start;padding:calc(56.25vw + 16px) 0 40px}
+.hero-scene{background-size:100% auto;background-repeat:no-repeat;background-position:center top}
 .hero-scene.is-active{animation:none}
 .hero-shade{background:linear-gradient(180deg,rgba(6,28,39,.34),rgba(6,28,39,0) 58vw)}
 .hero-cinematic .hero-grid{grid-template-columns:1fr;gap:22px}}
 @media(max-width:600px){
-  .hero-cinematic{padding:calc(56.25vw + 12px) 0 34px}
+  .hero.hero-cinematic{padding:calc(56.25vw + 12px) 0 34px}
   .hero-cinematic .hero-grid{gap:20px}
   .hero-cinematic .kicker{padding:6px 11px;font-size:.82rem}
   .hero-cinematic h1{margin:12px 0 10px;font-size:clamp(2.35rem,11vw,3.15rem);line-height:1;letter-spacing:-.025em}
@@ -47,6 +48,13 @@
   .hero-actions{display:grid;gap:10px;margin-top:22px}
   .hero-cinematic .btn{width:100%;padding:12px 16px;text-align:center}
   .hero-facts{gap:6px 14px;margin-top:20px;font-size:.85rem}
+}
+/* Celular acostado: la franja llenaría toda la pantalla y escondería el título,
+   así que la escena vuelve a ir detrás del texto, como en computadora. */
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .hero.hero-cinematic{padding:36px 0 34px}
+  .hero-scene{background-size:cover;background-position:center}
+  .hero-shade{background:linear-gradient(90deg,rgba(8,28,40,.78) 0%,rgba(8,35,46,.46) 55%,rgba(8,35,46,0) 85%)}
 }
 /* Keep glass effects light on touch devices while the hero layers move. */
 @media(hover:none) and (pointer:coarse){
