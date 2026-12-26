@@ -8,7 +8,7 @@
  *
  * Simula un navegador y comprueba que la portada corta siga funcionando:
  * accesos rápidos, «Continúa donde quedaste», lecciones destacadas, planes,
- * el botón flotante único, el asistente Sion y la ventana de lección.
+ * el botón flotante único y la ventana de lección.
  *
  * Conviene ejecutarlo después de agregar o editar lecciones.
  *
@@ -108,7 +108,7 @@ let fallos = 0;
 const prueba = (n, c, extra = '') => { if (!c) fallos++; console.log(`${c ? '✅' : '❌'} ${n}${extra ? ' — ' + extra : ''}`); };
 
 /* --------------------------------------------------------------------------
- * El catálogo que comparten Sion, la cuenta y el panel del maestro
+ * El catálogo que comparten la cuenta y el panel del maestro
  * ----------------------------------------------------------------------- */
 const cat = window.Semillitas?.lessons;
 /* El número esperado se cuenta en /lecciones/, no se escribe a mano: así la
@@ -179,31 +179,25 @@ prueba('el menú móvil se cierra al elegir una opción',
   !menu.classList.contains('is-open') && botonMenu.getAttribute('aria-expanded') === 'false');
 
 prueba('solo hay un botón flotante', d.querySelectorAll('.dock-toggle').length === 1);
-prueba('Sion y la cuenta se recogen en la bandeja',
-  d.body.classList.contains('has-dock') && Boolean(d.querySelector('.dock-item[data-dock="sion"]')));
+prueba('la cuenta y la agenda se recogen en la bandeja',
+  d.body.classList.contains('has-dock') && Boolean(d.querySelector('.dock-item[data-dock="cuenta"]'))
+  && Boolean(d.querySelector('.dock-item[data-open-agenda]')));
+prueba('el botón flotante conserva su nombre accesible',
+  /mi cuenta/.test(d.querySelector('#dockToggle').getAttribute('aria-label') || ''));
 d.querySelector('#dockToggle').click();
 prueba('la bandeja se abre', d.querySelector('#dockTray').hidden === false);
-d.querySelector('.dock-item[data-dock="sion"]').click();
-prueba('desde la bandeja se abre Sion', d.querySelector('#jerubiPanel').classList.contains('is-open'));
+d.querySelector('.dock-item[data-open-agenda]').click();
+prueba('la bandeja se cierra al elegir una acción', d.querySelector('#dockTray').hidden === true);
+prueba('ya no queda rastro del asistente', !/jerubi|\bsion\b/i.test(d.documentElement.outerHTML));
 
 /* --------------------------------------------------------------------------
- * La ventana de lección (la que abre Sion)
+ * La ventana de lección (la que abre el panel)
  * ----------------------------------------------------------------------- */
 window.Semillitas.openLesson('16');
 const titulo = d.getElementById('title')?.textContent || '';
 const cuerpo = d.getElementById('body')?.textContent || '';
 prueba('abrir una lección llena la ventana', /jon[áa]s/i.test(titulo), `título: "${titulo}"`);
 prueba('la ventana trae objetivo, dinámica y oración', /Objetivo/.test(cuerpo) && /Dinámica/.test(cuerpo) && /Oración/.test(cuerpo));
-
-/* --------------------------------------------------------------------------
- * Sion
- * ----------------------------------------------------------------------- */
-const form = d.querySelector('#jerubiForm'), input = d.querySelector('#jerubiInput');
-input.value = 'dame una dinámica';
-form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
-await new Promise(r => setTimeout(r, 600));
-prueba('el asistente Sion responde', d.querySelectorAll('#jerubiMessages .jerubi-bubble').length >= 2,
-  `${d.querySelectorAll('#jerubiMessages .jerubi-bubble').length} burbujas`);
 
 const buscador = d.getElementById('search');
 buscador.value = 'jonás'; buscador.dispatchEvent(new window.Event('input', { bubbles: true }));

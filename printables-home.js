@@ -7,7 +7,7 @@
  * «Herramientas para maestros» que llevan directo a /printables.html.
  *
  * Lo que sigue aquí es lo que no tiene otro sitio: el enlace al material
- * imprimible dentro de la ventana de lección (la que abre Sion) y en las
+ * imprimible dentro de la ventana de lección (la que abre el panel) y en las
  * tarjetas del catálogo interno.
  */
 import { PRINTABLES } from '/printables-data.js';

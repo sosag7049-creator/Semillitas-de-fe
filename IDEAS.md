@@ -196,8 +196,7 @@ existe.
 **7. Buscar por tema o emoción**
 
 Que el maestro pueda filtrar por *miedo, perdón, obediencia, tristeza, amistad,
-gratitud, valentía*. El asistente Sion ya hace algo parecido conversando;
-faltan los botones visibles en el catálogo.
+gratitud, valentía*. Faltan los botones visibles en el catálogo.
 
 **8. Clase de emergencia (20 minutos)**
 
@@ -221,12 +220,6 @@ Encaja con el sistema de imprimibles que ya existe.
 - **Idiomas** — una versión en k’iche’ o kaqchikel tendría muchísimo valor en
   Guatemala y casi no existe material así. Es un esfuerzo grande; valdría la
   pena empezar por los versículos y las hojas imprimibles.
-
-### 🔧 Pendiente técnico
-
-**Unificar el asistente Sion.** Está duplicado entre `index.html` y
-`sion-widget.js`: dos versiones del mismo chat que hay que arreglar por
-separado. Conviene hacerlo antes de añadirle funciones nuevas.
 
 ---
 

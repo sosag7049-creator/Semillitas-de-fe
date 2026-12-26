@@ -36,7 +36,7 @@ desde la rama `main`.
 index.html              Portada (lleva su propio catálogo, ver más abajo)
 home.js  home.css       Accesos rápidos, destacadas, planes y «continúa donde quedaste»
 home-destacadas.js      ⭐ Qué lecciones se destacan en la portada y sus materiales
-home-dock.js/.css       El único botón flotante y su bandeja (Sion, agenda, cuenta…)
+home-dock.js/.css       El único botón flotante y su bandeja (agenda, cuenta…)
 maestros/index.html     Guía del maestro: método, programa de clase, videos y canales
 lecciones/index.html    Listado de las 39 clases
 lecciones/<nombre>/     Una carpeta por clase
@@ -67,8 +67,6 @@ icons/                  Iconos del sitio
 media/                  Escena vectorial del hero (hero-amanecer.svg)
 tools/                  Utilidades de mantenimiento (no se usan en el sitio)
 tools/generar-avatares-svg.mjs  Redibuja los 12 retratos de images/avatars/
-supabase/               «Sion inteligente»: la función de IA y su SQL
-                        (ver supabase/README.md)
 ```
 
 ---
@@ -316,9 +314,9 @@ npm install jsdom            # solo la primera vez
 node tools/probar-portada.mjs
 ```
 
-Levanta la portada en un navegador de mentira y revisa las 31 comprobaciones:
+Levanta la portada en un navegador de mentira y revisa las comprobaciones:
 el catálogo, los seis accesos rápidos, que haya **un solo botón flotante**, la
-bandeja, la ventana de lección, el asistente Sion, el buscador, las tarjetas
+bandeja, la ventana de lección, el buscador, las tarjetas
 destacadas (duración, edad, pasaje y materiales), «continúa donde quedaste» y
 los planes. Necesita el servidor local encendido:
 
@@ -371,19 +369,6 @@ Con `--en-linea` pregunta por cada video a YouTube y muestra su título y su
 canal: si un video está retirado o no se deja insertar, la clase se queda con un
 reproductor vacío y aquí aparece el aviso.
 
-**10. Revisión de Sion inteligente** — la IA del asistente:
-
-```bash
-node --experimental-strip-types supabase/functions/sion-chat/index.test.mjs
-node tools/probar-sion.mjs      # necesita jsdom
-```
-
-La primera comprueba el servidor (prompt, cupo, CORS, errores del proveedor);
-la segunda simula el panel y verifica el interruptor, la memoria de la
-conversación, los botones rápidos y cómo se explican los fallos. Si la IA
-responde «todavía no está activo», falta el secreto `GEMINI_API_KEY` en
-Supabase: los pasos están en `supabase/README.md`.
-
 ### Publicar los cambios
 
 Al subir a la rama `main`, GitHub Pages reconstruye el sitio en 1-2 minutos.
@@ -401,7 +386,7 @@ Al subir a la rama `main`, GitHub Pages reconstruye el sitio en 1-2 minutos.
 
 **Todo el contenido se basa en la Reina-Valera 1960, Biblia evangélica.** Esta
 regla manda sobre cualquier otra consideración y se aplica a lecciones, juegos,
-imprimibles, canciones y a las respuestas del asistente Sion.
+imprimibles y canciones.
 
 En la práctica significa:
 

@@ -175,6 +175,8 @@
   border: 1px solid #2b5970; border-radius: 18px; background: #153d53; color: #fff;
   transition: transform .16s ease, border-color .16s ease, background .16s ease;
 }
+/* Son cinco tarjetas: los juegos ocupan dos columnas y la cuadrícula queda llena. */
+.tool-card.tool-wheel { grid-column: span 2; }
 .tool-card:hover { transform: translateY(-2px); border-color: #ffd76d; background: #1a4962; }
 .tool-card:focus-visible { outline: 3px solid #ffd76d; outline-offset: 3px; }
 .tool-card .tool-emoji {
@@ -226,6 +228,7 @@
   .quick-tile strong { font-size: 1rem; line-height: 1.2; }
   .quick-tile small { font-size: .82rem; }
   .feat-grid, .plan-grid, .tool-grid { grid-template-columns: 1fr; }
+  .tool-card.tool-wheel { grid-column: auto; }
   .resume-body { padding: 18px; }
   .feat-actions { display: grid; }
   .home-more, .resume-go { display: flex; justify-content: center; width: 100%; }

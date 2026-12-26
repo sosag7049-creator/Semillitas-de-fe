@@ -163,19 +163,14 @@ muy bien, pero falta la otra mitad de un ministerio infantil: las enseñanzas.
 | **Modo presentación secuencial** | Hoy «modo clase» solo agranda el texto. Falta una vista a pantalla completa que muestre una parte a la vez y avance con las flechas del teclado. |
 | **Resumen para las familias por WhatsApp** | Un botón que arme el mensaje: la verdad central, el versículo, una pregunta para la casa y un reto familiar. Automatiza algo que el maestro hoy escribe a mano. |
 | **Lista de asistencia y cumpleaños** | El panel ya guarda progreso y notas; falta marcar quién vino cada domingo y enlazar los cumpleaños con la agenda que ya existe. |
-| **Buscar por tema o emoción** | Poder filtrar por *miedo, perdón, obediencia, gratitud, valentía, amistad*. Sion ya lo hace conversando; faltan los botones visibles. |
+| **Buscar por tema o emoción** | Poder filtrar por *miedo, perdón, obediencia, gratitud, valentía, amistad*. Faltan los botones visibles. |
 | **Clase de emergencia (20 minutos)** | Para cuando el maestro llega sin preparar o la clase se acorta: historia breve, tres preguntas, una dinámica sin materiales y la oración. |
 | **Certificados imprimibles** | Diplomas de fin de curso, de versículos memorizados y de asistencia perfecta. Encaja con el sistema de imprimibles que ya existe. |
 | **Lotería bíblica** | El juego más rentable: reutiliza las ilustraciones que ya existen y las cartillas se imprimen desde el sitio. |
 
 ### 🔧 Pendiente técnico que arrastra deuda
 
-1. **El asistente Sion está duplicado.** Hay una versión escrita dentro de
-   `index.html` y otra en `sion-widget.js`. Son dos chats que hay que arreglar
-   por separado, y la portada tiene funciones propias (por ejemplo, responder
-   sobre la Ruleta Bíblica). Conviene unificarlo **antes** de añadirle cosas
-   nuevas, y con pruebas sobre la portada que ya existen.
-2. **Analítica respetuosa** (el punto 12 de la Parte 1), para decidir qué
+1. **Analítica respetuosa** (el punto 12 de la Parte 1), para decidir qué
    contenido crear con datos y no por intuición.
 
 ---

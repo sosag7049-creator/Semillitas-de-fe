@@ -24,17 +24,6 @@
   .roulette-row{gap:10px}
   .roulette-row .roulette-btn{flex:1 1 140px}
   .question-box{padding:17px}
-  .jerubi-panel{right:10px;bottom:84px;width:calc(100vw - 20px);max-height:calc(100dvh - 106px);border-radius:20px}
-  .jerubi-head{padding:14px}
-  .jerubi-title,.jerubi-title>div{min-width:0}
-  .jerubi-head small{line-height:1.25}
-  .jerubi-messages{min-height:190px;padding:14px}
-  .jerubi-bubble{max-width:96%;overflow-wrap:anywhere}
-  .jerubi-quick{padding:9px 12px}
-  .jerubi-quick button{min-height:42px}
-  .jerubi-form{flex-wrap:wrap;padding:10px 12px}
-  .jerubi-form input{flex:1 1 190px;min-height:46px}
-  .jerubi-form button{flex:1 0 78px;min-height:46px}
   .account-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
   .account-head,.account-form{padding-left:18px;padding-right:18px}
   .account-tabs{margin-left:18px;margin-right:18px}
@@ -47,5 +36,4 @@
   .brand{font-size:1rem}
   h1{font-size:2rem}
   .chip{flex:1 1 44%}
-  .jerubi-note{font-size:.72rem}
 }

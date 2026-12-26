@@ -1,7 +1,7 @@
 /**
  * home-dock.js — Un solo botón flotante en la portada
  * ---------------------------------------------------------------------------
- * En el celular coincidían cuatro elementos flotantes: Sion, Mi cuenta,
+ * En el celular coincidían varios elementos flotantes: Mi cuenta,
  * Instalar la aplicación y los avisos de la agenda. Competían entre ellos y
  * quitaban espacio de lectura.
  *
@@ -23,10 +23,6 @@
   dock.innerHTML = `
     <div class="dock-tray" id="dockTray" role="group" aria-label="Acciones rápidas" hidden>
       <span class="dock-tray-title">Tu espacio</span>
-      <button class="dock-item dock-item-sion" type="button" data-dock="sion">
-        <span class="dock-icon" aria-hidden="true"><img src="/icons/sion-bible.webp?v=3" alt="" width="26" height="26"></span>
-        <span><b>Hablar con Sion</b><small>Te ayuda a elegir y preparar la clase</small></span>
-      </button>
       <button class="dock-item dock-item-cuenta" type="button" data-dock="cuenta" hidden>
         <span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.1-5.5 7-5.5s6.3 2.1 7 5.5"/></svg></span>
         <span><b class="dock-cuenta-label">Mi cuenta</b><small>Favoritas, progreso y notas</small></span>
@@ -41,7 +37,7 @@
       </button>
     </div>
     <button class="dock-toggle" id="dockToggle" type="button" aria-expanded="false" aria-controls="dockTray"
-            aria-label="Abrir acciones rápidas: Sion, mi cuenta, mi agenda e instalar la aplicación">
+            aria-label="Abrir acciones rápidas: mi cuenta, mi agenda e instalar la aplicación">
       <span class="dock-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1d5b3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><path d="M12 13C8 13 5 10.5 5 6.5c4 0 7 2.5 7 6.5Z" fill="#2f855a"/><path d="M12 11c0-3.8 2.8-6.5 6.5-6.5 0 3.8-2.7 6.5-6.5 6.5Z" fill="#4aa06e"/></svg></span>
       <span class="dock-label">Mi espacio</span>
       <span class="dock-caret" aria-hidden="true">▾</span>
@@ -71,16 +67,8 @@
     const item = evento.target.closest('.dock-item');
     if (!item) return;
     abrir(false);
-    if (item.dataset.dock === 'sion') pulsar('#jerubiLaunch');
     if (item.dataset.dock === 'cuenta') pulsar('#accountLaunch');
     // «Mi agenda» lleva data-open-agenda: lo atiende auth.js en todo el documento.
-  });
-
-  // Cualquier tarjeta de la página puede abrir a Sion con data-open-sion.
-  document.addEventListener('click', (evento) => {
-    if (!evento.target.closest('[data-open-sion]')) return;
-    evento.preventDefault();
-    pulsar('#jerubiLaunch');
   });
 
   /* --- Mi cuenta ---------------------------------------------------------

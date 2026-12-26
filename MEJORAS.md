@@ -183,17 +183,6 @@ desplegable de la barra superior y la rejilla de `#accesos`.
 
 ## 5. Lo que queda pendiente
 
-### 🟡 El asistente Sion está duplicado
-
-Existe una versión escrita dentro de `index.html` y otra en `sion-widget.js`
-(la que usan las otras 36 páginas). Son dos implementaciones del mismo chat,
-y hay que arreglar cada una por separado.
-
-**No se unificó** porque el entorno de trabajo no tiene un navegador real para
-comprobarlo, y la versión de la portada tiene funciones propias (por ejemplo,
-responder sobre la Ruleta Bíblica). Conviene hacerlo con pruebas en un
-navegador de verdad.
-
 ### 🟢 Ideas para después
 
 - **Analítica respetuosa**: saber qué lecciones se usan más ayudaría a decidir
@@ -447,3 +436,13 @@ node tools/revisar-sitio.mjs && node tools/revisar-plataforma.mjs
 node --experimental-strip-types supabase/functions/sion-chat/index.test.mjs
 node tools/probar-sion.mjs && node tools/probar-portada.mjs
 ```
+
+---
+
+## 8. Se retira el asistente Sion · 26 de diciembre de 2026
+
+El asistente ayudaba poco y ocupaba espacio, así que se quitó de todo el sitio:
+el chat, su capa de IA, la función de `supabase/` y sus pruebas. Las secciones
+anteriores que lo mencionan quedan como historial. El código sigue en Git.
+
+En el celular, «Mi espacio» muestra solo el ícono para no tapar el texto.

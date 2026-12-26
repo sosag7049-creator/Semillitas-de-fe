@@ -1,6 +1,6 @@
 /* Enlaces al material imprimible que printables-home.js añade en la portada:
    dentro de las tarjetas del catálogo interno y dentro de la ventana de
-   lección que abre Sion. La sección «Centro de materiales» se retiró al
+   lección que abre el panel del maestro. La sección «Centro de materiales» se retiró al
    acortar la portada; sus estilos se fueron con ella. */
 .printable-card-action{display:block;margin-top:8px;border:1px solid #c6e2e6;border-radius:999px;padding:8px 10px;text-align:center;text-decoration:none;color:#086f8b;font-size:.85rem;font-weight:900}
 .lesson-print-tools{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;padding:16px;border-radius:18px;background:#eff9f2}

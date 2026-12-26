@@ -122,7 +122,7 @@ for (const archivo of codigo) {
   for (const m of texto.matchAll(
     /['"(]\s*(\/[A-Za-z0-9._/-]+\.(?:mjs|js|css|json|webp|png|jpg|mp4))(\?v=\d+)?(?=['")])/g,
   )) {
-    // `document.querySelector('link[href^="/sion-ui.css"]')` no es una
+    // `document.querySelector('link[href^="/ejemplo.css"]')` no es una
     // petición del recurso, es una búsqueda en el DOM: no cuenta como versión.
     if (texto.slice(Math.max(0, m.index - 12), m.index).includes('[href')) continue;
     const recurso = m[1];
