@@ -1,17 +1,18 @@
 /**
- * home-destacadas.js — Qué se muestra en «Lecciones destacadas» de la portada
+ * home-destacadas.js — Las decisiones editoriales de la portada
  * ---------------------------------------------------------------------------
- * La portada ya no obliga a entrar al catálogo para descubrir contenido: enseña
- * unas pocas clases elegidas a mano, cada una con su duración, su rango de
- * edad, el pasaje y los materiales que hay que llevar a la clase.
+ * Aquí se decide qué clase sale cada semana, en qué orden va el mural, qué
+ * clase se propone para cada situación del grupo y qué materiales hay que
+ * llevar. El título, el pasaje, el versículo y la ilustración salen del
+ * catálogo real (`lesson-data.js`), así que nunca hay dos versiones del mismo
+ * dato.
  *
- * Este archivo guarda SOLO las decisiones editoriales (qué se destaca y qué
- * materiales lleva cada clase). El título, el pasaje, la ilustración y la
- * duración salen del catálogo real (`lesson-data.js`), así que nunca hay dos
- * versiones del mismo dato.
+ * Después de editar este archivo:
  *
- * Para cambiar lo que se destaca, edita `DESTACADAS`. Para que una clase nueva
- * muestre sus materiales, añádela a `MATERIALES` con su `slug`.
+ *     node tools/sincronizar-portada.mjs --escribir
+ *
+ * que vuelve a escribir en `index.html` el mural, las situaciones y las clases
+ * de la rotación.
  */
 
 /** Materiales de cada clase, en el orden en que conviene prepararlos. */
@@ -62,11 +63,7 @@ export const MATERIALES = {
 /** Si una clase todavía no tiene lista propia, se muestra esto. */
 export const MATERIALES_POR_DEFECTO = ['Biblia Reina-Valera', 'Hojas y crayones', 'Cinta adhesiva'];
 
-/**
- * «Lección de la semana»: rota sola cada lunes.
- * No incluye las clases que ya aparecen fijas más abajo, para que nunca salgan
- * dos tarjetas con la misma lección.
- */
+/** La clase de la semana: rota sola cada lunes. */
 export const ROTACION_SEMANAL = [
   'la-creacion',
   'noe-y-el-arca',
@@ -85,48 +82,61 @@ export const ROTACION_SEMANAL = [
 ];
 
 /**
- * Las tarjetas de la portada, en orden.
- *
- *   etiqueta → el rótulo de color que explica por qué está destacada
- *   motivo   → una línea corta que ayuda a decidir
- *   slug     → la clase; si se omite, se usa la rotación semanal
- *   enlace   → enlace secundario opcional («ver más de lo mismo»)
+ * Clases cuyo protagonista está dibujado a la izquierda: en computadora la nota
+ * de la portada pasa a la derecha para no taparlo.
  */
-export const DESTACADAS = [
-  {
-    etiqueta: 'Lección de la semana',
-    tono: 'semana',
-    motivo: 'Cambia cada lunes. Si no sabes por dónde empezar, empieza aquí.',
-    rotatoria: true,
-  },
-  {
-    etiqueta: 'Más guardadas',
-    tono: 'guardadas',
-    slug: 'david-y-goliat',
-    motivo: 'La clase que más maestros guardan en sus favoritas.',
-  },
-  {
-    etiqueta: 'Para enseñar sobre el miedo',
-    tono: 'miedo',
-    slug: 'jesus-calma-el-mar',
-    motivo: 'Para hablar del temor sin minimizarlo.',
-    enlace: { texto: 'Ver el plan «Cuando tengo miedo»', href: '/series/#cuando-tengo-miedo' },
-  },
-  {
-    etiqueta: 'Para enseñar sobre el perdón',
-    tono: 'perdon',
-    slug: 'jose-perdona',
-    motivo: 'Cuando hubo un pleito en el grupo o en casa.',
-    enlace: { texto: 'Ver el plan «Un corazón que ama»', href: '/series/#corazon-que-ama' },
-  },
-  {
-    etiqueta: 'Especiales sobre Jesús',
-    tono: 'jesus',
-    slug: 'jesus-vive',
-    motivo: 'Para cerrar el ciclo sobre Jesús y hablar de esperanza.',
-    enlace: { texto: 'Ver las 11 clases sobre Jesús', href: '/lecciones/?categoria=Jes%C3%BAs' },
-  },
+export const NOTA_A_LA_DERECHA = ['moises-y-la-zarza', 'buen-samaritano'];
+
+/** Clases cuyo protagonista está arriba en el dibujo: se encuadran más alto. */
+export const ENCUADRE_ALTO = ['jonas', 'zaqueo-cambia'];
+
+/** «Cuando algo pasa en el grupo»: cada situación propone una clase. */
+export const CASOS = [
+  { situacion: 'Hubo un pleito', slug: 'jose-perdona' },
+  { situacion: 'Tienen miedo', slug: 'jesus-calma-el-mar' },
+  { situacion: 'Alguien está triste', slug: 'job-confia-en-dios' },
+  { situacion: 'Dejan a uno afuera', slug: 'zaqueo-cambia' },
+  { situacion: 'No quieren compartir', slug: 'panes-y-peces' },
 ];
+
+/** El mural sigue el orden de la Biblia, no el orden en que se escribieron. */
+export const ANTIGUO_TESTAMENTO = [
+  'la-creacion', 'adan-y-eva', 'noe-y-el-arca', 'abraham-espera', 'jose-perdona',
+  'moises-y-la-zarza', 'dios-abre-el-mar', 'diez-mandamientos', 'los-doce-espias',
+  'ama-a-dios-de-corazon', 'josue-y-jerico', 'debora-sirve-con-valentia',
+  'gedeon-y-los-300', 'rut-es-fiel', 'samuel-escucha', 'david-y-goliat',
+  'david-y-jonatan', 'el-senor-es-mi-pastor', 'salomon-y-la-sabiduria',
+  'confia-de-todo-corazon', 'elias-y-la-viuda', 'naaman-sana', 'isaias-es-llamado',
+  'job-confia-en-dios', 'jonas', 'daniel-y-la-oracion', 'ester-actua',
+  'nehemias-y-el-muro',
+];
+export const NUEVO_TESTAMENTO = [
+  'jesus-nace', 'bautismo-de-jesus', 'la-casa-sobre-la-roca', 'jesus-calma-el-mar',
+  'panes-y-peces', 'buen-samaritano', 'oveja-perdida', 'el-hijo-prodigo',
+  'jesus-bendice-a-los-ninos', 'zaqueo-cambia', 'jesus-vive',
+];
+
+/**
+ * Palabras con las que un maestro buscaría la clase y que no salen en su
+ * título, pasaje ni objetivo. El buscador ignora tildes y mayúsculas.
+ */
+export const TEMAS = {
+  'jose-perdona': 'perdón perdonar pleito hermanos',
+  'el-hijo-prodigo': 'perdón perdonar familia',
+  'jesus-calma-el-mar': 'miedo temor tormenta',
+  'david-y-goliat': 'miedo valor gigante',
+  'josue-y-jerico': 'miedo valor muralla',
+  'daniel-y-la-oracion': 'oración orar leones miedo',
+  'david-y-jonatan': 'amistad amigos',
+  'rut-es-fiel': 'amistad familia',
+  'job-confia-en-dios': 'tristeza triste dolor',
+  'jesus-nace': 'nacimiento belén pesebre',
+  'jesus-vive': 'resurrección tumba',
+  'buen-samaritano': 'ayudar amor prójimo',
+  'panes-y-peces': 'compartir milagro',
+  'jonas': 'perdón obediencia ballena pez',
+  'noe-y-el-arca': 'obediencia animales diluvio',
+};
 
 /** Lunes de la semana en curso, para que la rotación sea igual para todos. */
 export function semanaActual(hoy = new Date()) {

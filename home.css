@@ -1,236 +1,147 @@
 /* ---------------------------------------------------------------------------
- * home.css — Portada corta
+ * home.css — La portada: un salón de escuela dominical en papel recortado
  *
- * La portada dejó de ser un folleto largo (método, programa, ruleta, videos,
- * canales, recursos…) y pasó a ser una página de entrada con seis bloques:
- * presentación, accesos rápidos, lecciones destacadas, planes, herramientas
- * del maestro y protección infantil.
- *
- * Todo lo que se quitó vive ahora en /maestros/ y en /juegos/.
+ * Colores planos a todo el ancho, bordes cortados con tijera (clip-path) y las
+ * ilustraciones de las clases como protagonistas. Todo cuelga de `.portada`
+ * para no tocar las ventanas de la cuenta ni del panel.
  * ------------------------------------------------------------------------ */
 
-/* Con seis enlaces, la barra necesita un poco menos de aire entre ellos. */
-.links { gap: 16px; }
+.portada, .pie, header { --papel: #fffaf0; --sol: #ffd045; --teja: #cf452b; --cielo: #8fd3e8; --hoja: #2a7347; }
+.portada, .pie { --ancho: 1160px; --lado: max(4vw, 16px, calc((100vw - var(--ancho)) / 2)); }
+.portada { display: block; background: var(--papel); font-size: 1.0625rem; line-height: 1.5; outline: 0; }
+.portada img { display: block; max-width: 100%; }
+.portada h1, .portada h2, .portada h3, .portada b { font-family: 'Londrina Solid', 'Baloo 2', sans-serif; letter-spacing: 0; text-wrap: balance; }
+.portada h1, .portada h2 { font-weight: 900; line-height: 1.02; }
+.portada h2 { font-size: clamp(2.1rem, 5vw, 3.25rem); }
+.portada h3 { font-size: 1.62rem; font-weight: 400; }
+.portada p { margin: 0; max-width: 62ch; }
+.portada :focus-visible, .pie :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.portada .banda { position: relative; padding: clamp(40px, 6vw, 80px) var(--lado); }
 
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+/* Barra superior */
+header { background: #fffaf0f2; border-bottom: 0; }
+.brand { font: 900 1.6rem/1 'Londrina Solid', 'Baloo 2', sans-serif; }
+.links { gap: 18px; }
+.links a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+/* La clase de esta semana */
+.portada .semana { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(520px, 76vh, 760px); padding: 40px var(--lado) 84px; overflow: hidden; background: var(--cielo); }
+.portada .semana-arte { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
+.portada .nota { width: min(480px, 100%); padding: 34px 38px 32px; background: var(--papel); clip-path: polygon(1% 2%, 38% 0, 71% 1.4%, 99% 0, 100% 47%, 98.6% 99%, 60% 98%, 24% 100%, 0 98.4%, 1.2% 52%); }
+.portada .nota h1 { margin-bottom: 14px; font-size: clamp(2.35rem, 5vw, 3.35rem); }
+.portada .nota p + p { margin-top: 8px; }
+.portada .fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+.portada .boton { display: inline-flex; align-items: center; min-height: 52px; padding: 6px 26px; background: var(--teja); color: #fff; font-weight: 900; font-size: 1.18rem; text-decoration: none; clip-path: polygon(0 6%, 52% 0, 100% 5%, 98.5% 96%, 46% 100%, 1.5% 94%); }
+.portada .boton:hover { background: #b23820; }
+/* clip-path recorta el contorno: el foco se marca por dentro. */
+.portada .boton:focus-visible { outline: 3px solid #fff; outline-offset: -7px; }
+.portada .fila a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.portada .seguir { margin-top: 16px !important; padding-top: 14px; border-top: 3px dashed var(--ink); font-weight: 700; }
+@media (min-width: 1000px) {
+  /* La escena se corre a la derecha para que la nota no tape a los personajes. */
+  .portada .semana-arte { width: 134%; max-width: none; }
+  /* …y si el protagonista está a la izquierda, la que se mueve es la nota. */
+  .portada .semana.nota-derecha { justify-content: flex-end; }
+  .portada .nota-derecha .semana-arte { width: 100%; }
+}
+@media (min-width: 601px) and (max-height: 520px) {
+  .portada .semana { min-height: 0; padding-top: 16px; padding-bottom: 60px; }
+  .portada .nota { padding: 20px 28px 18px; }
+  .portada .nota h1 { margin-bottom: 8px; font-size: 1.9rem; }
+  .portada .nota .fila { margin-top: 10px; }
+}
+@media (min-width: 1440px) {
+  .portada, .pie { --ancho: 1320px; }
 }
 
-.home-section { padding: 60px 0; }
-.home-head { max-width: 680px; margin: 0 0 28px; text-align: left; }
-.home-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.65rem); letter-spacing: -.015em; }
-.home-head p { margin: 8px 0 0; color: #4d6b78; font-size: 1.03rem; }
-.home-head .kicker {
-  display: inline-block; margin: 0 0 8px; padding: 0; border: 0; border-radius: 0;
-  background: transparent; color: var(--blue); font-size: .82rem; font-weight: 900;
-  letter-spacing: .08em; text-transform: uppercase;
-}
-.home-more {
-  display: inline-flex; align-items: center; gap: 7px; margin-top: 26px;
-  border-radius: 999px; padding: 12px 22px; text-decoration: none;
-  background: #fff; border: 1.5px solid #c6dce0; color: var(--blue); font-weight: 900;
-  transition: border-color .16s ease, background .16s ease;
-}
-.home-more:hover { border-color: var(--blue); background: #f2f9fb; }
-.home-center { text-align: left; }
+/* Protagonista arriba en el dibujo (Jonás, Zaqueo). */
+.portada .encuadre-alto .semana-arte { object-position: 50% 40%; }
 
-/* --- 2. Accesos rápidos -------------------------------------------------- */
+/* Bandas de color con el borde cortado a tijera */
+.portada .corte { margin-top: -34px; padding-top: calc(clamp(40px, 6vw, 80px) + 26px); clip-path: polygon(0 26px, 9% 8px, 21% 24px, 36% 4px, 52% 22px, 67% 6px, 81% 25px, 92% 9px, 100% 20px, 100% 100%, 0 100%); }
+.portada .sol { background: var(--sol); }
+.portada .cielo { background: var(--cielo); }
+.portada .verde { background: var(--hoja); color: #fff; }
 
-.home-quick { padding: 36px 0 12px; }
-.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.quick-tile {
-  display: flex; flex-direction: row; gap: 14px; align-items: center;
-  min-height: 82px; padding: 15px 17px; text-align: left; text-decoration: none;
-  border: 1px solid #e3e7e1; border-radius: 16px; background: #fff; color: inherit;
-  box-shadow: 0 2px 8px #17364a08; cursor: pointer;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-  font: inherit;
-}
-.quick-tile:hover { transform: translateY(-2px); border-color: #9bcad2; box-shadow: 0 8px 20px #17364a12; }
-.quick-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.quick-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.quick-emoji {
-  display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0;
-  border-radius: 12px; background: #e6f4f7; color: #086f8b;
-}
-.quick-emoji svg { width: 22px; height: 22px; }
-.quick-tile strong { font: 800 1.06rem 'Baloo 2', sans-serif; line-height: 1.15; }
-.quick-tile small { color: #56707d; font-weight: 700; font-size: .86rem; line-height: 1.3; }
-.quick-tile:nth-child(2) .quick-emoji { background: #e3f4ea; color: #20694a; }
-.quick-tile:nth-child(3) .quick-emoji { background: #fef1db; color: #9a5b14; }
-.quick-tile:nth-child(4) .quick-emoji { background: #f3efe4; color: #66512c; }
-.quick-tile:nth-child(5) .quick-emoji { background: #e5f1fb; color: #1d5d8c; }
-.quick-tile:nth-child(6) .quick-emoji { background: #fce8e6; color: #b13b4b; }
+.portada .lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 30px; }
+.portada .lista > div + div { padding-left: 30px; border-left: 3px dashed var(--ink); }
+.portada .lista ul, .portada .lista ol { margin: 12px 0 0; padding: 0; list-style: none; }
+.portada .lista ol li { padding: 9px 0; font-weight: 700; }
+.portada .lista .despues { margin-top: 14px; }
+.portada .juego { margin-top: 8px; font-weight: 700; }
+.portada .lista label { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.portada .lista input { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; appearance: none; border: 3px solid var(--ink); border-radius: 5px 7px 4px 8px; background: var(--papel); }
+.portada .lista input:checked::after { content: ""; width: 8px; height: 15px; border: solid var(--teja); border-width: 0 5px 5px 0; transform: rotate(40deg) translate(-1px, -2px); }
+.portada .lista input:checked + span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.portada .verso { margin-top: 12px; font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.12 'Londrina Solid', 'Baloo 2', sans-serif; }
+.portada .cita { margin-top: 10px; font-weight: 700; }
 
-/* --- 3. Continúa donde quedaste + lecciones destacadas ------------------- */
+/* Mural de historias */
+.portada .busca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.portada .busca input { width: min(400px, 100%); height: 52px; padding: 0 4px; border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font-weight: 700; font-size: 1.12rem; }
+.portada .busca input::placeholder { color: #50616d; opacity: 1; }
+.portada .cuenta { min-height: 1.5em; margin-top: 12px; font-weight: 700; }
+.portada .testamento { padding: 0; margin-top: 20px; }
+.portada .mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 22px 16px; margin-top: 14px; }
+.portada .mural a { font-size: .875rem; line-height: 1.3; text-decoration: none; }
+.portada .mural b { display: block; font: 900 1.0625rem/1.2 Nunito, system-ui, sans-serif; }
+.portada .mural a:hover b { text-decoration: underline; text-decoration-thickness: 3px; }
+.portada .mural img { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 8px; object-fit: cover; background: #dcebe8; clip-path: polygon(2% 0, 97% 3%, 100% 96%, 3% 100%); }
+.portada .mural a:nth-child(3n+2) img { clip-path: polygon(0 4%, 99% 0, 97% 100%, 2% 96%); }
+.portada .mural a:nth-child(3n) img { clip-path: polygon(1% 1%, 52% 4%, 100% 0, 98% 97%, 48% 100%, 0 97%); }
+.portada .todas { margin-top: 26px; }
+.portada .todas a, .portada .enlace a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
-.home-featured { background: linear-gradient(180deg, #f6fbf8, #fffdf7 70%); }
+/* Según lo que pasa en el grupo */
+.portada .casos { margin-top: 22px; }
+.portada .casos a { display: grid; grid-template-columns: minmax(0, 1fr) auto 132px; align-items: center; gap: 8px 24px; padding: 12px 0; border-top: 3px dashed var(--ink); text-decoration: none; }
+.portada .casos b { font-size: clamp(1.55rem, 3.4vw, 2.35rem); font-weight: 400; line-height: 1.06; }
+.portada .casos span { font-weight: 900; }
+.portada .casos a:hover span { text-decoration: underline; text-decoration-thickness: 3px; }
+.portada .casos img { width: 132px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; clip-path: polygon(2% 0, 97% 4%, 100% 95%, 4% 100%); }
 
-.resume-card {
-  display: grid; grid-template-columns: 220px 1fr; gap: 0; overflow: hidden;
-  margin-bottom: 30px; border: 1px solid #cfe5df; border-radius: 26px;
-  background: #fff; box-shadow: 0 14px 38px #15493c14;
-}
-.resume-cover { width: 100%; height: 100%; min-height: 170px; object-fit: cover; object-position: center; background: linear-gradient(160deg, #eaf7ff, #e6f7e3 60%, #fff5d8); }
-.resume-body { padding: 22px 26px; }
-.resume-label { display: inline-block; font-weight: 900; color: #2b7a5d; font-size: .9rem; }
-.resume-body h3 { margin: 6px 0; font-size: clamp(1.5rem, 3vw, 2rem); }
-.resume-body p { margin: 0 0 12px; color: #52707d; }
-.resume-bar { display: block; height: 10px; border-radius: 999px; background: #e3eeec; overflow: hidden; }
-.resume-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #35a179, #8bd05f); }
-.resume-steps { display: block; margin: 7px 0 14px; color: #5d7785; font-weight: 800; }
-.resume-go {
-  display: inline-block; border-radius: 999px; padding: 12px 20px; text-decoration: none;
-  background: var(--blue); color: #fff; font-weight: 900;
-}
-.resume-go:hover { background: #0a5e76; }
+/* Juegos, hojas y ayuda */
+.portada .dos { display: grid; grid-template-columns: 1.45fr 1fr; align-items: start; gap: clamp(28px, 5vw, 72px); }
+.portada .dos h2 { margin: 22px 0 10px; }
+.portada .foto { width: 100%; height: clamp(240px, 34vw, 430px); object-fit: cover; object-position: 50% 40%; clip-path: polygon(1% 0, 60% 1.5%, 99% 0, 100% 98%, 45% 100%, 0 98%); }
+.portada .foto.hoja { object-position: top; }
+.portada .guia { display: flex; flex-wrap: wrap; gap: 20px 34px; margin-top: clamp(32px, 5vw, 64px); }
+.portada .guia > div { flex: 1 1 290px; display: flex; align-items: center; gap: 14px; }
+.portada .guia img { flex: none; width: 84px; height: 84px; }
+.portada .guia b { display: block; font-size: 1.62rem; font-weight: 400; line-height: 1.05; }
+.portada .guia a, .portada .guia button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; }
+.portada .guia button { margin-right: 14px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-.feat-card {
-  display: flex; flex-direction: column; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 24px; background: #fff;
-  box-shadow: 0 7px 20px #1e475812; transition: transform .18s ease, box-shadow .18s ease;
-}
-.feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.feat-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 2; background: var(--sky); }
-.feat-cover img { width: 100%; height: 100%; object-fit: cover; background: linear-gradient(160deg, #eaf7ff, #e6f7e3 60%, #fff5d8); transition: transform .5s ease; }
-.feat-card:hover .feat-cover img, .feat-card:focus-within .feat-cover img { transform: scale(1.04); }
-.feat-badge {
-  position: absolute; left: 12px; top: 12px; padding: 7px 13px; border-radius: 999px;
-  background: #17364a; color: #fff; font-weight: 900; font-size: .8rem;
-  box-shadow: 0 5px 14px #0a1f2b45;
-}
-.feat-semana .feat-badge { background: #b4590f; }
-.feat-guardadas .feat-badge { background: #b5324c; }
-.feat-miedo .feat-badge { background: #2c5fa8; }
-.feat-perdon .feat-badge { background: #2f7d57; }
-.feat-jesus .feat-badge { background: #6a3fa0; }
-.feat-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
-.feat-body h3 { font-size: 1.45rem; margin-bottom: 6px; }
-.feat-body h3 a { text-decoration: none; }
-.feat-body h3 a:hover { color: var(--blue); }
-.feat-why { margin: 0 0 12px; color: #52707d; }
-.feat-facts { display: grid; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; font-weight: 800; font-size: .9rem; color: #365260; }
-.feat-facts li { display: flex; gap: 8px; align-items: center; }
-.feat-facts svg { flex: none; color: var(--blue); }
-.feat-materials {
-  margin: 0 0 14px; padding: 11px 13px; border-radius: 14px;
-  background: #fdf6e3; color: #6a5420; font-size: .88rem; line-height: 1.45;
-}
-.feat-materials b { color: #4f3f14; }
-.feat-done { margin: 0 0 12px; color: #2b7a5d; font-weight: 900; font-size: .9rem; }
-.feat-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-.feat-open, .feat-print {
-  flex: 1 1 auto; border-radius: 999px; padding: 11px 15px; text-align: center;
-  text-decoration: none; font-weight: 900; font-size: .94rem;
-}
-.feat-open { background: var(--orange); color: #37180c; }
-.feat-print { background: #eaf6fa; color: var(--blue); }
-.feat-more { display: inline-block; margin-top: 12px; color: var(--blue); font-weight: 900; font-size: .88rem; }
+.portada .reglas { columns: 2; column-gap: 56px; margin-top: 24px; padding: 0; list-style: none; }
+.portada .reglas li { padding: 10px 0; border-top: 3px dashed #ffffffa6; break-inside: avoid; }
+.portada .reglas b { display: block; font-size: 1.56rem; font-weight: 400; line-height: 1.1; }
 
-/* Lo que se ve si el navegador no puede ejecutar los módulos. */
-.feat-fallback, .plan-fallback { grid-column: 1 / -1; margin: 0; font-weight: 800; }
-.feat-fallback a { color: var(--blue); }
+.portada .autor > div { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
+.portada .autor > div > div { flex: 1 1 280px; }
+.portada .autor p { margin-top: 12px; }
 
-/* --- 4. Planes de enseñanza --------------------------------------------- */
+.pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 32px var(--lado); background: var(--deep); color: #fff; }
+.pie p { margin: 0 auto 0 0; }
+.pie nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.plan-card {
-  display: flex; flex-direction: column; padding: 24px;
-  border: 1px solid var(--line); border-left: 7px solid var(--blue); border-radius: 22px;
-  background: #fff; box-shadow: 0 7px 20px #1e475812;
-}
-.plan-azul { border-left-color: #3f7fc4; }
-.plan-verde { border-left-color: #35a179; }
-.plan-naranja { border-left-color: #e3813f; }
-.plan-rosa { border-left-color: #d1567a; }
-.plan-amarillo { border-left-color: #e0ab27; }
-.plan-morado { border-left-color: #7a55bb; }
-.plan-emoji {
-  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
-  background: #edf6f8; color: var(--blue);
-}
-.plan-card h3 { margin: 9px 0 6px; font-size: 1.4rem; }
-.plan-card h3 a { text-decoration: none; }
-.plan-card h3 a:hover { color: var(--blue); }
-.plan-tagline { margin: 0 0 10px; color: #52707d; }
-.plan-meta { margin: 0 0 12px; font-weight: 900; color: var(--blue); font-size: .9rem; }
-.plan-bar { display: block; height: 9px; border-radius: 999px; background: #e9eff0; overflow: hidden; }
-.plan-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #086f8b, #35a179); }
-.plan-steps { display: block; margin: 7px 0 0; color: #5d7785; font-weight: 800; }
-.plan-next { display: block; margin-top: auto; padding-top: 14px; color: var(--blue); font-weight: 900; font-size: .95rem; }
-.plan-finished { color: #2b7a5d; }
-
-/* --- 5. Herramientas para maestros -------------------------------------- */
-
-.home-tools { background: #0f3348; color: #fff; }
-.home-tools .home-head h2 { color: #fff; }
-.home-tools .home-head p { color: #cfe3ec; }
-.home-tools .kicker { color: #ffd76d; }
-.tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.tool-card {
-  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
-  padding: 22px; text-align: left; text-decoration: none; cursor: pointer; font: inherit;
-  border: 1px solid #2b5970; border-radius: 18px; background: #153d53; color: #fff;
-  transition: transform .16s ease, border-color .16s ease, background .16s ease;
-}
-/* Son cinco tarjetas: los juegos ocupan dos columnas y la cuadrícula queda llena. */
-.tool-card.tool-wheel { grid-column: span 2; }
-.tool-card:hover { transform: translateY(-2px); border-color: #ffd76d; background: #1a4962; }
-.tool-card:focus-visible { outline: 3px solid #ffd76d; outline-offset: 3px; }
-.tool-card .tool-emoji {
-  display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 4px;
-  border-radius: 11px; background: #ffffff14; color: #ffd76d;
-}
-.tool-card .tool-emoji svg { width: 22px; height: 22px; }
-.tool-card strong { font: 800 1.2rem 'Baloo 2', sans-serif; }
-.tool-card span.tool-text { color: #cfe3ec; line-height: 1.45; }
-.tool-card em { margin-top: auto; padding-top: 10px; color: #ffd76d; font-style: normal; font-weight: 900; font-size: .9rem; }
-
-/* La ruleta ya no vive en la portada: esta tarjeta solo invita a abrirla. */
-.tool-wheel { background: linear-gradient(135deg, #1a4b62, #236557); border-color: #367668; }
-.tool-wheel .wheel-mini {
-  width: 44px; height: 44px; margin-bottom: 4px; border-radius: 50%; border: 3px solid #fff;
-  background: conic-gradient(#ffd45d 0 45deg, #8bd8d0 45deg 90deg, #ff9b76 90deg 135deg, #c9e99f 135deg 180deg, #83c9e8 180deg 225deg, #f7c6d8 225deg 270deg, #ffd45d 270deg 315deg, #8bd8d0 315deg);
-  box-shadow: 0 6px 16px #04171f45;
-}
-
-/* --- 6. Protección infantil --------------------------------------------- */
-
-.home-safety { padding: 56px 0 70px; }
-.home-safety .safety {
-  background: #fbf4e2; border: 1px solid #eadab2; border-left: 6px solid #d4892a;
-  border-radius: 20px; padding: 30px; color: var(--ink);
-}
-.home-safety .safety h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); margin-bottom: 6px; }
-.home-safety .safety > p { margin: 0; color: #5b4d2e; }
-.home-safety .safe { background: #fffdf8; border: 1px solid #efe4c8; border-radius: 13px; padding: 15px 16px; }
-.home-safety .safe b { color: #17364a; margin-bottom: 2px; }
-
-/* --- Adaptaciones -------------------------------------------------------- */
+/* El botón flotante, en el mismo papel que lo demás. */
+body .dock-toggle { background: var(--deep); box-shadow: 0 6px 18px #10364540; }
 
 @media (max-width: 900px) {
-  .quick-grid { grid-template-columns: repeat(2, 1fr); }
-  .plan-grid, .tool-grid { grid-template-columns: 1fr 1fr; }
-  .resume-card { grid-template-columns: 1fr; }
-  .resume-cover { max-height: 190px; }
+  .links { gap: 4px; }
 }
-
+@media (max-width: 820px) {
+  .portada .lista, .portada .dos { grid-template-columns: minmax(0, 1fr); }
+  .portada .lista > div + div { padding: 24px 0 0; border-left: 0; border-top: 3px dashed var(--ink); }
+  .portada .reglas { columns: 1; }
+}
 @media (max-width: 600px) {
-  .home-section { padding: 44px 0; }
-  .home-quick { padding: 28px 0 6px; }
-  .home-head { margin-bottom: 20px; text-align: left; }
-  .home-head p { font-size: 1rem; }
-  .quick-grid { grid-template-columns: 1fr; gap: 10px; }
-  .quick-tile { min-height: 0; padding: 13px 15px; border-radius: 14px; }
-  .quick-emoji { width: 40px; height: 40px; border-radius: 11px; }
-  .quick-tile strong { font-size: 1rem; line-height: 1.2; }
-  .quick-tile small { font-size: .82rem; }
-  .feat-grid, .plan-grid, .tool-grid { grid-template-columns: 1fr; }
-  .tool-card.tool-wheel { grid-column: auto; }
-  .resume-body { padding: 18px; }
-  .feat-actions { display: grid; }
-  .home-more, .resume-go { display: flex; justify-content: center; width: 100%; }
-  .home-safety .safety { padding: 22px 18px; }
+  .portada .semana { display: block; min-height: 0; padding: 0 0 64px; background: var(--papel); }
+  .portada .semana-arte { position: static; height: auto; aspect-ratio: 4 / 3; }
+  .portada .nota { width: auto; margin: -34px 12px 0; padding: 30px 22px 26px; }
+  .portada .mural { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .portada .casos a { grid-template-columns: minmax(0, 1fr) 96px; }
+  .portada .casos img { grid-area: 1 / 2 / 3; width: 96px; }
+  .pie { padding-bottom: 96px; }
 }

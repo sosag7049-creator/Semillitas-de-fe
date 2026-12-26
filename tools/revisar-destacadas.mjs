@@ -1,20 +1,15 @@
 #!/usr/bin/env node
 /**
- * revisar-destacadas.mjs
- * ---------------------------------------------------------------------------
- * Comprueba las lecciones destacadas de la portada (`home-destacadas.js`):
+ * Comprueba lo que la portada destaca (`home-destacadas.js`):
  *
- *   1. Cada slug destacado y cada slug de la rotación semanal existe de verdad
- *      como carpeta en /lecciones/.
- *   2. Ninguna lección sale dos veces en la portada (ni fija ni por rotación).
- *   3. Todas las lecciones publicadas tienen su lista de materiales.
- *   4. `MATERIALES` no guarda slugs que ya no existen.
+ *   1. Que cada clase de la rotación y de las situaciones exista.
+ *   2. Que el mural lleve todas las clases publicadas, una sola vez.
+ *   3. Que los temas de búsqueda y los materiales apunten a clases que existen.
+ *   4. Avisa qué clases no tienen lista propia de materiales.
  *
- * Un error aquí se vería en la portada como una tarjeta que no aparece o que
- * dice «Biblia, hojas y crayones» en vez de los materiales de la clase.
+ * No necesita instalar nada:
  *
- * Uso:
- *     node tools/revisar-destacadas.mjs
+ *   node tools/revisar-destacadas.mjs
  */
 
 import { readdirSync, statSync, existsSync } from 'node:fs';
@@ -24,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const RAIZ = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 // home-destacadas.js no importa nada, así que Node puede cargarlo tal cual.
-const { DESTACADAS, MATERIALES, ROTACION_SEMANAL, semanaActual } =
+const { CASOS, ANTIGUO_TESTAMENTO, NUEVO_TESTAMENTO, TEMAS, MATERIALES, ROTACION_SEMANAL, semanaActual } =
   await import(pathToFileURL(join(RAIZ, 'home-destacadas.js')).href);
 
 /** Lecciones publicadas: una carpeta por lección dentro de /lecciones/. */
@@ -36,31 +31,21 @@ const publicadas = new Set(
 );
 
 const problemas = [];
-const fijas = new Set();
+const mural = [...ANTIGUO_TESTAMENTO, ...NUEVO_TESTAMENTO];
 
-for (const ficha of DESTACADAS) {
-  const donde = `«${ficha.etiqueta}»`;
-  if (ficha.rotatoria) continue;
-  if (!ficha.slug) {
-    problemas.push(`${donde}: no indica ninguna lección (slug) ni es rotatoria.`);
-    continue;
+const exige = (donde, slugs) => {
+  for (const slug of slugs) {
+    if (!publicadas.has(slug)) problemas.push(`${donde}: la lección «${slug}» no existe en /lecciones/.`);
   }
-  if (!publicadas.has(ficha.slug)) {
-    problemas.push(`${donde}: la lección «${ficha.slug}» no existe en /lecciones/.`);
-  }
-  if (fijas.has(ficha.slug)) {
-    problemas.push(`${donde}: la lección «${ficha.slug}» ya está destacada en otra tarjeta.`);
-  }
-  fijas.add(ficha.slug);
-}
+};
+exige('Rotación semanal', ROTACION_SEMANAL);
+exige('Situaciones del grupo', CASOS.map((caso) => caso.slug));
+exige('Mural', mural);
+exige('Temas de búsqueda', Object.keys(TEMAS));
 
-for (const slug of ROTACION_SEMANAL) {
-  if (!publicadas.has(slug)) {
-    problemas.push(`Rotación semanal: la lección «${slug}» no existe en /lecciones/.`);
-  }
-  if (fijas.has(slug)) {
-    problemas.push(`Rotación semanal: «${slug}» también está fija; algún lunes saldría dos veces.`);
-  }
+for (const slug of publicadas) {
+  const veces = mural.filter((otro) => otro === slug).length;
+  if (veces !== 1) problemas.push(`Mural: «${slug}» aparece ${veces} veces y debe salir una.`);
 }
 
 const sinMateriales = [...publicadas].filter((slug) => !MATERIALES[slug]).sort();
@@ -72,17 +57,13 @@ for (const slug of sobrantes) {
 // ---------------------------------------------------------------------------
 // Informe
 // ---------------------------------------------------------------------------
-console.log('\n⭐ Revisión de las lecciones destacadas de la portada\n');
-console.log(`   Tarjetas destacadas:  ${DESTACADAS.length}`);
+console.log('\n⭐ Revisión de lo que destaca la portada\n');
+console.log(`   Historias del mural:  ${mural.length}`);
+console.log(`   Situaciones:          ${CASOS.length}`);
 console.log(`   Rotación semanal:     ${ROTACION_SEMANAL.length} lecciones`);
 console.log(`   Lecciones publicadas: ${publicadas.size}\n`);
 
-for (const ficha of DESTACADAS) {
-  const slug = ficha.rotatoria
-    ? `${ROTACION_SEMANAL[semanaActual() % ROTACION_SEMANAL.length]} (esta semana)`
-    : ficha.slug;
-  console.log(`   ${ficha.etiqueta.padEnd(32)} → ${slug}`);
-}
+console.log(`   Esta semana: ${ROTACION_SEMANAL[semanaActual() % ROTACION_SEMANAL.length]}`);
 
 if (sinMateriales.length) {
   console.log(`\n   ℹ️  ${sinMateriales.length} lección(es) sin materiales propios (usarán la lista general):`);
@@ -96,4 +77,4 @@ if (problemas.length) {
   process.exit(1);
 }
 
-console.log('\n✅ Todas las tarjetas destacadas apuntan a lecciones que existen.\n');
+console.log('\n✅ La portada solo destaca lecciones que existen y el mural está completo.\n');

@@ -1,21 +1,22 @@
-const CACHE='semillitas-v82-lecciones-compactas';
+const CACHE='semillitas-v83-portada-papel';
 // Refresh the account presentation for installed/mobile visitors.
 // Retratos dibujados del sitio (antes eran cuadros de un único sprite WebP).
 const ACCOUNT_ASSETS=['/account-ui.css?v=5','/images/avatars/semilla.svg','/images/avatars/adan.svg','/images/avatars/noe.svg','/images/avatars/maestro.svg','/images/avatars/david.svg','/images/avatars/leon.svg','/images/avatars/maestra.svg','/images/avatars/biblia.svg','/images/avatars/paloma.svg','/images/avatars/juan.svg','/images/avatars/rut.svg','/images/avatars/jonas.svg'];
-const CORE=['/board-game.js?v=3','/board-game.css?v=2','/agenda.js?v=3','/agenda-model.js','/agenda-store.js','/agenda.css?v=1','/','/index.html','/lecciones/','/juegos/','/juegos/index.html','/juegos.js?v=10','/juegos.css?v=8','/juegos-3d.js?v=2','/juegos-3d.css?v=1','/home-cinematic.css?v=10','/media/hero-amanecer.svg','/lessons-page.css?v=7','/lessons-page.js?v=13','/offline.html','/404.html','/manifest.webmanifest','/auth.css','/auth-fixes.css?v=3','/teacher-store.js','/teacher-panel.js?v=3','/teacher-panel.css','/printables-home.js?v=6','/printables-home.css','/printables.html','/printables-page.js?v=5','/printables-page.css?v=3','/printables-data.js','/lesson-data.js?v=17','/lesson-page.js?v=19','/lesson-page.css?v=11','/images/lessons/la-creacion.svg','/images/lessons/noe-y-el-arca.svg','/images/lessons/david-y-goliat.svg','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
+const CORE=['/board-game.js?v=3','/board-game.css?v=2','/agenda.js?v=3','/agenda-model.js','/agenda-store.js','/agenda.css?v=1','/','/index.html','/lecciones/','/juegos/','/juegos/index.html','/juegos.js?v=10','/juegos.css?v=8','/juegos-3d.js?v=2','/juegos-3d.css?v=1','/lessons-page.css?v=7','/lessons-page.js?v=13','/offline.html','/404.html','/manifest.webmanifest','/auth.css','/auth-fixes.css?v=3','/teacher-store.js','/teacher-panel.js?v=3','/teacher-panel.css','/printables-home.js?v=6','/printables-home.css','/printables.html','/printables-page.js?v=5','/printables-page.css?v=3','/printables-data.js','/lesson-data.js?v=17','/lesson-page.js?v=19','/lesson-page.css?v=11','/images/lessons/la-creacion.svg','/images/lessons/noe-y-el-arca.svg','/images/lessons/david-y-goliat.svg','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 CORE.push('/images/compartir.jpg');
 CORE.push('/accessibility.css?v=2','/pwa-register.js?v=1');
 // Tipografías propias: sin estos dos archivos el modo sin conexión pierde la
 // letra del sitio (antes venían de Google y no había forma de guardarlas).
-CORE.push('/fonts.css?v=1','/fonts/baloo-2-latin.woff2','/fonts/nunito-latin.woff2');
+CORE.push('/fonts.css?v=2','/fonts/baloo-2-latin.woff2','/fonts/nunito-latin.woff2');
 // Cliente de Supabase empaquetado en el sitio: antes venía de esm.sh y no se
 // podía guardar para el modo sin conexión.
 CORE.push('/vendor/supabase-js.min.js?v=2.57.4');
 CORE.push('/acerca.html','/privacidad.html','/terminos.html','/contacto.html','/pagina.css?v=1');
 CORE.push('/preschool-data.json','/additional-lessons.js?v=2','/additional-lessons-2.js?v=1','/additional-lessons-3.js?v=1','/additional-lessons-4.js?v=1','/auth.js?v=19');
 CORE.push('/series/','/series/index.html','/series-page.css?v=1','/series-page.js?v=8','/series-data.js?v=3');
-// Portada corta: accesos rápidos, lecciones destacadas, planes y botón único.
-CORE.push('/home.css?v=5','/home.js?v=4','/home-destacadas.js?v=3','/home-dock.css?v=2','/home-dock.js?v=6');
+// Portada: clase de la semana, mural de historias y botón único.
+CORE.push('/fonts/londrina-solid-latin-400.woff2','/fonts/londrina-solid-latin-900.woff2','/images/portada/juego-buen-pastor.webp','/images/portada/hoja-imprimible.webp');
+CORE.push('/home.css?v=6','/home.js?v=5','/home-destacadas.js?v=4','/home-dock.css?v=2','/home-dock.js?v=6');
 // Lo que salió de la portada (método, programa, recursos, videos y canales).
 CORE.push('/maestros/','/maestros/index.html','/maestros.css?v=1');
 const INMUTABLE=/^\/(?:fonts|images\/(?:lessons|avatars)|icons|media|vendor)\//;

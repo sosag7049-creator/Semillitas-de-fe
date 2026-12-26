@@ -11,7 +11,7 @@ niñas de **3 a 10 años**, basados en la **Reina-Valera 1960**.
 
 | Sección | Dirección | Qué hay |
 | --- | --- | --- |
-| Portada | `/` | Bienvenida corta, accesos rápidos y lecciones destacadas de la semana |
+| Portada | `/` | La clase de la semana, el mural de historias y qué enseñar según lo que pasa en el grupo |
 | Clases | `/lecciones/` | Las **39 lecciones**, con buscador y filtros |
 | Planes | `/series/` | Rutas de enseñanza que agrupan las clases por semanas |
 | Cada clase | `/lecciones/<nombre>/` | Historia, versículo, preguntas, dinámica, manualidad y oración |
@@ -35,7 +35,7 @@ desde la rama `main`.
 ```
 index.html              Portada (lleva su propio catálogo, ver más abajo)
 home.js  home.css       Accesos rápidos, destacadas, planes y «continúa donde quedaste»
-home-destacadas.js      ⭐ Qué lecciones se destacan en la portada y sus materiales
+home-destacadas.js      ⭐ Clase de la semana, orden del mural, situaciones y materiales
 home-dock.js/.css       El único botón flotante y su bandeja (agenda, cuenta…)
 maestros/index.html     Guía del maestro: método, programa de clase, videos y canales
 lecciones/index.html    Listado de las 39 clases
@@ -89,22 +89,20 @@ Los demás (`revisar-destacadas`, `revisar-series`, `revisar-juegos`,
 `revisar-videos`, `revisar-biblia`, `revisar-calendario`) comprueban el
 contenido. Todos deben terminar en ✅ antes de subir cambios.
 
-### El fondo animado de la portada
+### La portada
 
-El hero no usa fotos: es una escena vectorial, `media/hero-amanecer.svg`,
-dibujada con el mismo kit que las 39 portadas de lección. Se ve nítida en
-cualquier pantalla (incluido 4K) y su movimiento —sol, nubes, niebla, trigo y
-semillas de luz— es CSS dentro del propio SVG, así que lo anima el navegador
-sin gastar CPU.
+Parece un salón de escuela dominical en papel recortado: colores planos, bordes
+con `clip-path` y las ilustraciones de las clases a todo el ancho. Los estilos
+están en `home.css`, todos dentro de `.portada`. Los títulos usan Londrina
+Solid (`fonts/`, licencia OFL).
 
-```bash
-node tools/generar-hero.mjs   # vuelve a dibujar la escena
-```
+La clase de la semana, el mural y las situaciones van **escritos dentro de
+`index.html`** entre comentarios `nombre:inicio` y `nombre:fin`, para que se
+vean al instante. No se editan a mano: se cambian en `home-destacadas.js` y se
+corre `node tools/sincronizar-portada.mjs --escribir`.
 
-Para cambiar la composición (posición del sol, colores, horas del día) se edita
-`tools/generar-hero.mjs`, nunca el SVG a mano: el archivo se regenera entero.
-Recuerda subir el `?v=` de `home-cinematic.css` y el nombre de `CACHE` en
-`sw.js` para que el cambio llegue a quien ya visitó el sitio.
+Las dos capturas (`images/portada/`) son del juego 3D y de una hoja real; si
+esos cambian mucho, conviene volver a tomarlas.
 
 ### El juego 3D («El buen pastor»)
 
@@ -252,17 +250,23 @@ genera la versión pequeña que usan los celulares:
 convert images/lessons/<nombre>.webp -resize 800x -quality 82 images/lessons/<nombre>-800.webp
 ```
 
-### Cambiar las lecciones destacadas de la portada
+### Cambiar lo que destaca la portada
 
 Todo está en **`home-destacadas.js`**:
 
-- `DESTACADAS` — las tarjetas fijas (título de la etiqueta, lección, duración,
-  edad y pasaje). La que lleva `rotatoria: true` cambia sola cada semana.
-- `ROTACION_SEMANAL` — la lista de lecciones por las que va pasando esa
-  tarjeta, una por semana.
+- `ROTACION_SEMANAL` — las clases por las que va pasando la semana, una por lunes.
+- `CASOS` — las situaciones del grupo y la clase que se propone para cada una.
+- `ANTIGUO_TESTAMENTO` y `NUEVO_TESTAMENTO` — el orden del mural. Una clase
+  nueva hay que añadirla aquí.
+- `TEMAS` — palabras extra para el buscador («miedo», «amistad»…).
 - `MATERIALES` — qué hace falta llevar a clase, por lección.
 
-Después conviene correr `node tools/revisar-destacadas.mjs`.
+Después:
+
+```bash
+node tools/sincronizar-portada.mjs --escribir
+node tools/revisar-destacadas.mjs
+```
 
 ### Comprobar que nada se rompió
 
@@ -304,8 +308,8 @@ algo, así que **conviene correrlo antes de publicar**.
 node tools/revisar-destacadas.mjs
 ```
 
-Comprueba las tarjetas fijas, la rotación semanal y que ninguna lección se
-quede sin lista de materiales en `home-destacadas.js`.
+Comprueba la rotación semanal, las situaciones, que el mural lleve todas las
+clases y que ninguna se quede sin lista de materiales en `home-destacadas.js`.
 
 **5. Revisión técnica** — que la página siga funcionando:
 
@@ -315,10 +319,9 @@ node tools/probar-portada.mjs
 ```
 
 Levanta la portada en un navegador de mentira y revisa las comprobaciones:
-el catálogo, los seis accesos rápidos, que haya **un solo botón flotante**, la
-bandeja, la ventana de lección, el buscador, las tarjetas
-destacadas (duración, edad, pasaje y materiales), «continúa donde quedaste» y
-los planes. Necesita el servidor local encendido:
+el catálogo, la clase de la semana, el mural y su buscador, que haya **un solo
+botón flotante**, la bandeja, la ventana de lección, «Te quedaste en…» y el plan
+en marcha. Necesita el servidor local encendido:
 
 ```bash
 node tools/servidor-local.mjs &   # en otra terminal

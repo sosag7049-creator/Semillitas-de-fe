@@ -19,6 +19,11 @@
  * la portada y los planes son los de `series-data.js`, así que aquí se
  * comparan también (el 14 de octubre la portada decía 6 con 7 series).
  *
+ * También escribe en index.html, entre comentarios «nombre:inicio» y
+ * «nombre:fin», lo que la portada enseña del catálogo: las clases de la
+ * rotación semanal, el mural en el orden de la Biblia y las situaciones del
+ * grupo. Las decisiones salen de `home-destacadas.js`.
+ *
  * No necesita instalar nada: usa únicamente Node.
  */
 import { readFileSync, writeFileSync, mkdtempSync, copyFileSync, readdirSync } from 'node:fs';
@@ -45,13 +50,15 @@ async function cargarModulos() {
     writeFileSync(join(temporal, archivo), contenido);
   }
   const url = nombre => pathToFileURL(join(temporal, nombre)).href;
-  const [printables, extra1, extra2, extra3, extra4, series] = await Promise.all([
+  const [printables, extra1, extra2, extra3, extra4, series, catalogo, portada] = await Promise.all([
     import(url('printables-data.js')),
     import(url('additional-lessons.js')),
     import(url('additional-lessons-2.js')),
     import(url('additional-lessons-3.js')),
     import(url('additional-lessons-4.js')),
     import(url('series-data.js')),
+    import(url('lesson-data.js')),
+    import(url('home-destacadas.js')),
   ]);
   // Los emojis de las 24 primeras lecciones viven en lesson-data.js.
   const iconosBase = JSON.parse(
@@ -63,6 +70,8 @@ async function cargarModulos() {
     EXTRAS: [...extra1.ADDITIONAL_LESSONS, ...extra2.SECOND_BLOCK, ...extra3.THIRD_BLOCK, ...extra4.FOURTH_BLOCK],
     iconosBase,
     SERIES: series.SERIES,
+    LESSONS: catalogo.LESSONS,
+    PORTADA: portada,
   };
 }
 
@@ -112,6 +121,48 @@ const serializar = tuplas => '[\n' + tuplas.map(t => '[' + t.map(comillaSimple).
 const NOMBRES = ['título', 'pasaje', 'categoría', 'emoji', 'objetivo', 'narración', 'dinámica',
   'manualidad', 'preguntas', 'aplicación', 'versión sencilla', 'versión profunda'];
 
+/* ------------------------------------------------------------------ *
+ * Los tres bloques que la portada lleva ya escritos.
+ * ------------------------------------------------------------------ */
+const escapar = valor => String(valor ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function construirBloques({ LESSONS, PORTADA }) {
+  const porSlug = new Map(LESSONS.map(l => [l.slug, l]));
+  const clase = slug => {
+    if (!porSlug.has(slug)) throw new Error(`home-destacadas.js menciona «${slug}», que no existe en el catálogo.`);
+    return porSlug.get(slug);
+  };
+  const dibujo = (slug, ancho, alto) => `<img src="/images/lessons/${slug}.svg" alt="" width="${ancho}" height="${alto}" loading="lazy" decoding="async">`;
+  const ficha = slug => {
+    const l = clase(slug);
+    const busca = [l.objective, l.category, PORTADA.TEMAS[slug]].filter(Boolean).join(' ');
+    return `<a href="/lecciones/${slug}/" data-id="${escapar(l.id)}" data-slug="${slug}" data-busca="${escapar(busca)}">${dibujo(slug, 480, 320)}<b>${escapar(l.title)}</b>${escapar(l.reference)}</a>`;
+  };
+  const testamento = (nombre, slugs) => `<div class="testamento"><h3>${nombre}</h3><div class="mural">\n${slugs.map(ficha).join('\n')}\n</div></div>`;
+  const semana = PORTADA.ROTACION_SEMANAL.map(slug => {
+    const l = clase(slug);
+    return {
+      slug, id: String(l.id), titulo: l.title, pasaje: l.reference, duracion: l.duration,
+      partes: l.story.map(parte => parte[0]), juego: l.activity.title,
+      materiales: PORTADA.MATERIALES[slug] || PORTADA.MATERIALES_POR_DEFECTO,
+      verso: l.memory.text, cita: l.memory.reference,
+      derecha: PORTADA.NOTA_A_LA_DERECHA.includes(slug) || undefined,
+      alto: PORTADA.ENCUADRE_ALTO.includes(slug) || undefined,
+    };
+  });
+  return {
+    semana: `<script type="application/json" id="semanaDatos">[\n${semana.map(c => JSON.stringify(c).replace(/</g, '\\u003c')).join(',\n')}\n]</script>`,
+    mural: `${testamento('Antiguo Testamento', PORTADA.ANTIGUO_TESTAMENTO)}\n${testamento('Nuevo Testamento', PORTADA.NUEVO_TESTAMENTO)}`,
+    casos: PORTADA.CASOS.map(({ situacion, slug }) => `<a href="/lecciones/${slug}/"><b>${escapar(situacion)}</b><span>${escapar(clase(slug).title)}</span>${dibujo(slug, 132, 88)}</a>`).join('\n'),
+  };
+}
+
+function ponerBloque(html, nombre, contenido) {
+  const patron = new RegExp(`(<!-- ${nombre}:inicio[^>]*-->\\n)[\\s\\S]*?(<!-- ${nombre}:fin -->)`);
+  if (!patron.test(html)) throw new Error(`Falta la marca «${nombre}:inicio» en index.html`);
+  return html.replace(patron, (_, inicio, fin) => `${inicio}${contenido}\n${fin}`);
+}
+
 const datos = await cargarModulos();
 const esperadas = construirTuplas(datos);
 const html = readFileSync(join(RAIZ, 'index.html'), 'utf8');
@@ -146,6 +197,13 @@ if (!anunciados) {
   diferencias++;
 }
 
+const bloques = construirBloques(datos);
+for (const [nombre, contenido] of Object.entries(bloques)) {
+  if (ponerBloque(html, nombre, contenido) === html) continue;
+  console.log(`⚠️  El bloque «${nombre}» de la portada no coincide con el catálogo.`);
+  diferencias++;
+}
+
 if (!diferencias) {
   console.log(`✅ La portada está sincronizada: ${esperadas.length} lecciones y ${datos.SERIES.length} planes, sin diferencias.`);
 } else if (ESCRIBIR) {
@@ -153,6 +211,7 @@ if (!diferencias) {
   if (anunciados && Number(anunciados[1]) !== datos.SERIES.length) {
     nuevo = nuevo.replace(/Ver los \d+ planes/, `Ver los ${datos.SERIES.length} planes`);
   }
+  for (const [nombre, contenido] of Object.entries(bloques)) nuevo = ponerBloque(nuevo, nombre, contenido);
   writeFileSync(join(RAIZ, 'index.html'), nuevo);
   console.log(`\n✍️  index.html actualizado: ${diferencias} diferencia(s) corregida(s).`);
 } else {
