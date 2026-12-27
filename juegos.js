@@ -1,4 +1,4 @@
-import { LESSONS } from '/lesson-data.js?v=17';
+import { LESSONS } from '/lesson-data.js?v=18';
 const $=id=>document.getElementById(id),safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabs=[...document.querySelectorAll('.game-tab')],panels={roulette:$('game-roulette'),memory:$('game-memory'),who:$('game-who'),board:$('game-board')};
 tabs.forEach(tab=>tab.addEventListener('click',()=>{

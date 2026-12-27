@@ -160,19 +160,19 @@ export function mountTeacherPanel({ store, lessons, openAccount, errorMessage, c
       const id = button.dataset.lessonId, saved = state.favorites.has(id), busy = state.pending.has('favorites:' + id);
       button.classList.toggle('saved', saved); button.classList.toggle('saving', busy);
       button.disabled = busy || Boolean(state.user && !state.loaded.favorites);
-      button.textContent = busy ? (saved ? '♥ Guardando…' : '♡ Quitando…') : saved ? '♥ Guardada' : '♡ Guardar';
+      button.innerHTML = `<span aria-hidden="true">${saved ? '♥' : '♡'}</span> <span class="favorite-text">${busy ? (saved ? 'Guardando…' : 'Quitando…') : saved ? 'Guardada' : 'Guardar'}</span>`;
       button.setAttribute('aria-pressed', String(saved)); button.setAttribute('aria-busy', String(busy));
       button.setAttribute('aria-label', (saved ? 'Quitar de favoritas: ' : 'Guardar como favorita: ') + (catalog.get(id)?.title || 'lección'));
     });
   }
   function installMainButtons() {
-    document.querySelectorAll('#grid .card').forEach(card => {
+    document.querySelectorAll('#grid .lesson-card').forEach(card => {
       if (card.querySelector('.favorite-auth-btn')) return;
       const id = card.querySelector('.open')?.dataset.i;
       if (!catalog.has(id)) return;
       const button = document.createElement('button'); button.type = 'button';
       button.className = 'favorite-auth-btn'; button.dataset.lessonId = id;
-      card.append(button);
+      (card.querySelector('.lesson-foot') || card).append(button);
     });
     renderFavorites();
   }

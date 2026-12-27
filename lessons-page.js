@@ -1,4 +1,4 @@
-import { LESSONS } from '/lesson-data.js?v=17';
+import { LESSONS } from '/lesson-data.js?v=18';
 import { SERIES } from '/series-data.js?v=3';
 import { TEMAS } from '/home-destacadas.js?v=4';
 import { coincide } from '/buscador.js?v=1';
@@ -80,7 +80,7 @@ const ICO_PRINT='<svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" 
 /** En 3-5 el enlace lleva directo a la hoja de dibujo y trazos. */
 function enlaceImprimible(lesson){
   const hoja=age==='3-5'?'&hoja=pequenos':'';
-  const texto=age==='3-5'?`${ICO_PRINT} Imprimir la hoja para pequeños`:`${ICO_PRINT} Imprimir las hojas`;
+  const texto=age==='3-5'?`${ICO_PRINT} Imprimir su hoja`:`${ICO_PRINT} Imprimir hojas`;
   return `<a class="print-link" href="/printables.html?leccion=${safe(lesson.id)}${hoja}">${texto}</a>`;
 }
 
@@ -111,7 +111,7 @@ function render(){
         <p>${safe(lesson.objective)}.</p>
         ${bloqueEdad(lesson)}
         <p><span class="lesson-reference">${safe(lesson.reference)}</span><br><span class="lesson-number">Lección ${Number(lesson.id)+1} · ${safe(lesson.category)}</span></p>
-        ${enlaceImprimible(lesson)}
+        <div class="lesson-foot">${enlaceImprimible(lesson)}</div>
       </div>
     </article>`;
   }).join('')||'<div class="empty"><h2>No encontramos esa clase</h2><p>Prueba con un personaje, como Noé o Ester, o elige «Todos» en Tema.</p></div>';
@@ -175,4 +175,4 @@ marcar(edades,edades.find(item=>item.dataset.age===age));
 
 if(age==='3-5')await cargarParvulos();
 render();
-await import('/auth.js?v=20');
+await import('/auth.js?v=21');

@@ -9,7 +9,7 @@
  * distintas sobre lo mismo.
  */
 
-import { LESSONS } from '/lesson-data.js?v=17';
+import { LESSONS } from '/lesson-data.js?v=18';
 import { SERIES, SERIE_RECOMENDADA } from '/series-data.js?v=3';
 
 const safe = (value) =>
@@ -189,4 +189,4 @@ document.getElementById('seriesGrid')?.addEventListener('click', (event) => {
 pintarSeries();
 pintarProxima();
 
-await import('/auth.js?v=20');
+await import('/auth.js?v=21');

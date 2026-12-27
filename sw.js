@@ -1,8 +1,8 @@
-const CACHE='semillitas-v85-sitio-papel';
+const CACHE='semillitas-v86-favoritas';
 // Refresh the account presentation for installed/mobile visitors.
 // Retratos dibujados del sitio (antes eran cuadros de un único sprite WebP).
-const ACCOUNT_ASSETS=['/account-ui.css?v=6','/images/avatars/semilla.svg','/images/avatars/adan.svg','/images/avatars/noe.svg','/images/avatars/maestro.svg','/images/avatars/david.svg','/images/avatars/leon.svg','/images/avatars/maestra.svg','/images/avatars/biblia.svg','/images/avatars/paloma.svg','/images/avatars/juan.svg','/images/avatars/rut.svg','/images/avatars/jonas.svg'];
-const CORE=['/board-game.js?v=3','/board-game.css?v=3','/agenda.js?v=3','/agenda-model.js','/agenda-store.js','/agenda.css?v=1','/','/index.html','/lecciones/','/juegos/','/juegos/index.html','/juegos.js?v=11','/juegos.css?v=9','/lessons-page.css?v=9','/lessons-page.js?v=15','/offline.html','/404.html','/manifest.webmanifest','/auth.css','/auth-fixes.css?v=4','/teacher-store.js','/teacher-panel.js?v=3','/teacher-panel.css','/printables-home.js?v=6','/printables-home.css','/printables.html','/printables-page.js?v=6','/printables-page.css?v=4','/printables-data.js','/lesson-data.js?v=17','/lesson-page.js?v=20','/lesson-page.css?v=12','/images/lessons/la-creacion.svg','/images/lessons/noe-y-el-arca.svg','/images/lessons/david-y-goliat.svg','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
+const ACCOUNT_ASSETS=['/account-ui.css?v=7','/images/avatars/semilla.svg','/images/avatars/adan.svg','/images/avatars/noe.svg','/images/avatars/maestro.svg','/images/avatars/david.svg','/images/avatars/leon.svg','/images/avatars/maestra.svg','/images/avatars/biblia.svg','/images/avatars/paloma.svg','/images/avatars/juan.svg','/images/avatars/rut.svg','/images/avatars/jonas.svg'];
+const CORE=['/board-game.js?v=3','/board-game.css?v=3','/agenda.js?v=3','/agenda-model.js','/agenda-store.js','/agenda.css?v=1','/','/index.html','/lecciones/','/juegos/','/juegos/index.html','/juegos.js?v=12','/juegos.css?v=9','/lessons-page.css?v=10','/lessons-page.js?v=16','/offline.html','/404.html','/manifest.webmanifest','/auth.css','/auth-fixes.css?v=4','/teacher-store.js','/teacher-panel.js?v=4','/teacher-panel.css','/printables-home.js?v=6','/printables-home.css','/printables.html','/printables-page.js?v=7','/printables-page.css?v=4','/printables-data.js','/lesson-data.js?v=18','/lesson-page.js?v=21','/lesson-page.css?v=12','/images/lessons/la-creacion.svg','/images/lessons/noe-y-el-arca.svg','/images/lessons/david-y-goliat.svg','/icons/favicon.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png'];
 CORE.push('/images/compartir.jpg');
 CORE.push('/papel.css?v=1','/accessibility.css?v=3','/pwa-register.js?v=1');
 // Tipografías propias: sin estos dos archivos el modo sin conexión pierde la
@@ -12,8 +12,8 @@ CORE.push('/fonts.css?v=2','/fonts/baloo-2-latin.woff2','/fonts/nunito-latin.wof
 // podía guardar para el modo sin conexión.
 CORE.push('/vendor/supabase-js.min.js?v=2.57.4');
 CORE.push('/acerca.html','/privacidad.html','/terminos.html','/contacto.html','/pagina.css?v=2');
-CORE.push('/preschool-data.json','/additional-lessons.js?v=2','/additional-lessons-2.js?v=1','/additional-lessons-3.js?v=1','/additional-lessons-4.js?v=1','/auth.js?v=20');
-CORE.push('/series/','/series/index.html','/series-page.css?v=2','/series-page.js?v=9','/series-data.js?v=3');
+CORE.push('/preschool-data.json','/additional-lessons.js?v=2','/additional-lessons-2.js?v=1','/additional-lessons-3.js?v=1','/additional-lessons-4.js?v=1','/auth.js?v=21');
+CORE.push('/series/','/series/index.html','/series-page.css?v=2','/series-page.js?v=10','/series-data.js?v=3');
 // Portada: clase de la semana, mural de historias y botón único.
 CORE.push('/fonts/londrina-solid-latin-400.woff2','/fonts/londrina-solid-latin-900.woff2','/images/portada/juego-memoria.webp','/images/portada/hoja-imprimible.webp');
 CORE.push('/home.css?v=6','/home.js?v=6','/buscador.js?v=1','/home-destacadas.js?v=4','/home-dock.css?v=3','/home-dock.js?v=6');

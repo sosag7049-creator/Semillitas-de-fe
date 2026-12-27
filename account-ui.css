@@ -165,3 +165,12 @@
 #teacherPanel .agenda-event{border:0;border-top:2px dashed #17364a80;border-radius:0;background:none;padding:12px 0}
 #teacherPanel .agenda-notices p,#teacherPanel .agenda-all summary{border-radius:0;background:#fff1c9}
 @media(max-width:620px){#accountLaunch{box-shadow:0 0 0 3px #fffaf0}}
+
+/* Guardar como favorita: un corazón y su palabra, sin caja. */
+.favorite-auth-btn { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: #17364a !important; cursor: pointer; font-family: inherit; font-size: 1rem; }
+.favorite-auth-btn.saved { background: none !important; color: #b23a22 !important; }
+.favorite-auth-btn > span:first-child { font-size: 1.6rem; line-height: 1; }
+.favorite-auth-btn:hover { transform: none; box-shadow: none; }
+.favorite-auth-btn:hover .favorite-text { text-decoration: underline; text-decoration-thickness: 2px; }
+/* auth.css oculta en celular todos los span del botón, también el dibujo. */
+#accountLaunch .avatar-art { display: block; }

@@ -138,15 +138,18 @@ const memories=[
 
 const readingReferences={0:'Génesis 1:1–2:3; 2:15',3:'Génesis 37; 39–45; 50:15–21',6:'Éxodo 20:1–17; Mateo 22:37–40',7:'Josué 1:9; 6',8:'Rut 1–4; Mateo 1:5–6',14:'Ester 4–9',17:'Lucas 1–2; Mateo 1:18–25'};
 const memoryPassages=['GEN.1.31','GEN.7.5','GEN.15.6','GEN.50.20','EXO.3.12','EXO.14.14','EXO.20.2','JOS.1.9','RUT.1.16','1SA.3.10','1SA.17.47','PRO.17.17','1KI.3.9','1KI.17.16','EST.4.14','DAN.6.23','JON.2.9','LUK.2.11','MRK.4.39','JHN.6.11','LUK.10.37','LUK.15.6','LUK.19.10','LUK.24.6'];
+// Une una frase a otra bajando solo la primera letra. Los nombres que pueden ir
+// al principio, como Dios o Jesús, conservan la mayúscula.
+const enFrase = (texto) => /^(Dios|Jesús)\b/.test(texto) ? texto : texto.charAt(0).toLowerCase() + texto.slice(1);
 export const BIBLE_VERSION='Reina-Valera 1960 (RVR1960)';
 export const LESSONS=PRINTABLES.slice(0,24).map((base,i)=>({
  ...base,reference:readingReferences[i]||base.reference,bibleVersion:BIBLE_VERSION,slug:slugs[i],icon:icons[i],coverImage:coverImages[slugs[i]]||null,age:'3 a 10 años',duration:'60 minutos',story:stories[i],
- takeaways:[`🌱 ${base.objective}.`,`❤️ Dios está presente y podemos confiar en Él.`,`👣 Esta historia nos invita a practicar: ${base.application.toLowerCase()}`],
- questions:[...base.questions,`¿Qué parte de la historia te sorprendió más?`,`¿Cómo se relaciona esta historia con ${base.objective.toLowerCase()}?`,`¿Qué acción pequeña puedes realizar esta semana?`],
+ takeaways:[`🌱 ${base.objective}.`,`❤️ Dios está presente y podemos confiar en Él.`,`👣 Esta historia nos invita a practicar: ${enFrase(base.application)}`],
+ questions:[...base.questions,`¿Qué parte de la historia te sorprendió más?`,`¿Qué parte de la historia nos recuerda que ${enFrase(base.objective)}?`,`¿Qué acción pequeña puedes realizar esta semana?`],
  quiz:[{question:quizzes[i][0],...rot(quizzes[i].slice(1),i%3)},{question:'¿Cuál es la enseñanza principal?',...rot([base.objective,...wrongTeachings[i]],(i+1)%3)},{question:'¿Qué podemos practicar esta semana?',...rot([base.application,...wrongApplications[i]],(i+2)%3)}],
  activity:{title:activities[i][0],steps:activities[i][1].split('|')},
  memory:{text:memories[i][0],reference:memories[i][1],excerpt:![1,2,5,22].includes(i),sourceUrl:`https://www.bible.com/es/bible/149/${memoryPassages[i]}.RVR1960`},videoQuery:videos[i],videoId:videoIds[i],videoUrl:`https://www.youtube.com/watch?v=${videoIds[i]}`,printable:`/printables.html?leccion=${base.id}`,
- prayer:`Señor, gracias por enseñarnos por medio de ${base.title}. Ayúdanos a recordar que ${base.objective.toLowerCase()}. Danos amor y valor para vivirlo esta semana. En el nombre de Jesús, amén.`
+ prayer:`Señor, gracias por enseñarnos por medio de ${base.title}. Ayúdanos a recordar que ${enFrase(base.objective)}. Danos amor y valor para vivirlo esta semana. En el nombre de Jesús, amén.`
 })).concat([...ADDITIONAL_LESSONS,...SECOND_BLOCK,...THIRD_BLOCK,...FOURTH_BLOCK].map((extra,i)=>({
  ...PRINTABLES[24+i], ...extra, bibleVersion:BIBLE_VERSION,
  coverImage:`/images/lessons/${extra.slug}.svg`,age:'3 a 10 años',duration:'45 a 60 minutos',

@@ -6,6 +6,9 @@ const selector = document.querySelector('#lessonSelect');
 const download = document.querySelector('#downloadPdf');
 const tabs = document.querySelector('#pageTabs');
 const safe = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+// Une una frase a otra bajando solo la primera letra. Los nombres que pueden ir
+// al principio, como Dios o Jesús, conservan la mayúscula.
+const enFrase = (texto) => /^(Dios|Jesús)\b/.test(texto) ? texto : texto.charAt(0).toLowerCase() + texto.slice(1);
 const lessonId = new URLSearchParams(location.search).get('leccion');
 let current = PRINTABLES.find(item => item.id === lessonId) || PRINTABLES[0];
 
@@ -35,7 +38,7 @@ function render(lesson) {
       <div class="truth">${safe(lesson.objective)}.</div>
       <div class="two-columns">
         <article class="content-box"><h2>Cómo contarla</h2><p>${safe(lesson.narration)}</p><p><strong>Antes de la clase:</strong> lee completo ${safe(lesson.reference)} en una Biblia Reina-Valera.</p></article>
-        <article class="content-box sky"><h2>Objetivo</h2><p>Al terminar, los niños podrán expresar con sus palabras que ${safe(lesson.objective).toLowerCase()}.</p></article>
+        <article class="content-box sky"><h2>Objetivo</h2><p>Al terminar, los niños podrán expresar con sus palabras que ${safe(enFrase(lesson.objective))}.</p></article>
         <article class="content-box"><h2>Dinámica</h2><p>${safe(lesson.dynamic)}</p></article>
         <article class="content-box"><h2>Manualidad</h2><p>${safe(lesson.craft)}</p></article>
       </div>
@@ -63,7 +66,7 @@ function render(lesson) {
       <article class="content-box"><h2>Lean juntos</h2><p>${safe(lesson.reference)} en una Biblia Reina-Valera. Dejen que el niño cuente primero lo que recuerda.</p></article>
       <article class="content-box sky"><h2>Conversen</h2><ol>${lesson.questions.map(q => `<li>${safe(q)}</li>`).join('')}</ol></article>
       <article class="content-box sun"><h2>Reto familiar</h2><p>${safe(lesson.application)}</p></article>
-      <article class="content-box prayer"><h2>Oración sencilla</h2><p>“Señor, gracias por tu Palabra. Ayúdanos a recordar que ${safe(lesson.objective).toLowerCase()}. Enséñanos a vivirlo esta semana. En el nombre de Jesús, amén.”</p></article>
+      <article class="content-box prayer"><h2>Oración sencilla</h2><p>“Señor, gracias por tu Palabra. Ayúdanos a recordar que ${safe(enFrase(lesson.objective))}. Enséñanos a vivirlo esta semana. En el nombre de Jesús, amén.”</p></article>
       <article class="content-box mint"><h2>Nota para la familia</h2><p>Escuchen las preguntas con cariño. Ningún niño debe ser obligado a hablar. Ante una preocupación de seguridad, busquen ayuda de un adulto responsable.</p></article>${footer(5)}
     </section>
     <section class="print-page preschool-sheet" data-page="preschool">${header(lesson,'Dibujo y trazos, 3 a 5 años',6)}
