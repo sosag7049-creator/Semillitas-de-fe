@@ -176,6 +176,7 @@ Imita a GitHub Pages: carpetas con `index.html` y la página `404.html` propia.
    ```bash
    node tools/sincronizar-portada.mjs            # muestra las diferencias
    node tools/sincronizar-portada.mjs --escribir # las corrige
+   node tools/generar-compartir.mjs              # rehace las imágenes que salen al compartir un enlace
    ```
    El mismo script revisa el enlace «Ver los N planes →»: los planes son los de
    `series-data.js` y el número de la portada se escribe a mano, así que también
