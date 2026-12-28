@@ -400,7 +400,7 @@ export function persona({
       ? `<path d="M -12 -80 Q 0 -92 12 -80 Q 12 -72 8 -70 L -8 -70 Q -12 -72 -12 -80 Z" fill="${C.cream}"/>
          <path d="M -11 -78 Q 0 -84 11 -78" stroke="${C.sandDark}" stroke-width="2.4" fill="none"/>`
       : cabeza === 'corona'
-        ? `<path d="M -12 -78 L -12 -68 L -7 -73 L -3 -65 L 0 -74 L 3 -65 L 7 -73 L 12 -68 L 12 -78 Z" fill="${C.gold}" stroke="${C.goldDeep}" stroke-width="1.3"/>`
+        ? `<path d="M -11 -80 L -13 -91 L -6.5 -86 L 0 -94 L 6.5 -86 L 13 -91 L 11 -80 Q 0 -83.5 -11 -80 Z" fill="${C.gold}" stroke="${C.goldDeep}" stroke-width="1.3"/>`
         : '';
 
   const barbilla = barba
